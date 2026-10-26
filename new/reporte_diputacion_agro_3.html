@@ -1240,7 +1240,7 @@
         Situación de las Mujeres en el Sector Agrario de Bizkaia
       </h1>
       <p class="hero-subtitle" id="txt-hero-subtitle">
-        Análisis estructural diferenciado y segmentado entre las <strong>Mujeres Profesionales a Título Principal (ATP)</strong> y el colectivo de explotaciones comerciales <strong>No ATP</strong>, basado en los registros oficiales de altas forales de Bizkaia.
+        Análisis estructural diferenciado y segmentado entre las <strong>Mujeres Profesionales a Título Principal (ATP)</strong> y el de explotaciones comerciales <strong>No ATP</strong> igual o mayor a 0,5 UTAs, basado en los registros oficiales de la Diputación Foral de Bizkaia.
       </p>
 
       <div class="hero-stats-row">
@@ -1317,14 +1317,14 @@
         </div>
       </div>
 
-      <!-- Gráficos de Especialización Productiva: Top Subsectores (Hombres vs Mujeres) -->
+      <!-- Gráficos de Especialización Productiva: Subsectores (Hombres vs Mujeres) -->
       <div class="dual-grid" style="margin-bottom: 24px;">
         <!-- Gráfico Barras ATP -->
         <div class="card card-atp col-atp">
           <div class="card-header">
             <div class="card-title">
               <span class="badge badge-atp">ATP</span>
-              <span id="txt-sec1-bar-atp-title">Top Subsectores en ATP (Hombres vs Mujeres)</span>
+              <span id="txt-sec1-bar-atp-title">Subsectores en ATP (Hombres vs Mujeres)</span>
             </div>
             <span class="card-subtext">Base: 190 M · 339 H</span>
           </div>
@@ -1338,67 +1338,12 @@
           <div class="card-header">
             <div class="card-title">
               <span class="badge badge-noatp">NO ATP</span>
-              <span id="txt-sec1-bar-noatp-title">Top Subsectores en NO ATP ≥0,5 UTAs (Hombres vs Mujeres)</span>
+              <span id="txt-sec1-bar-noatp-title">Subsectores en NO ATP ≥0,5 UTAs (Hombres vs Mujeres)</span>
             </div>
             <span class="card-subtext">Base: 232 M · 459 H</span>
           </div>
           <div class="chart-box" style="height: 310px;">
             <canvas id="chartSubsectoresBarNoATP"></canvas>
-          </div>
-        </div>
-      </div>
-
-      <!-- Comparativa Directa de Especialización Productiva: Tablas Paralelas (Alternativa A) -->
-      <div class="dual-grid" style="margin-bottom: 24px;">
-        <!-- TABLA ATP -->
-        <div class="card card-atp col-atp">
-          <div class="card-header">
-            <div class="card-title">
-              <span class="badge badge-atp">ATP</span>
-              <span id="txt-sec1-tab-atp-title">Especialización Productiva en ATP</span>
-            </div>
-            <span class="card-subtext" id="txt-sec1-tab-atp-sub">Base: 190 Mujeres · 339 Hombres (529 Total)</span>
-          </div>
-          <div class="table-responsive" style="max-height: 480px; overflow-y: auto;">
-            <table class="data-table table-atp">
-              <thead>
-                <tr>
-                  <th id="th-sub-atp-full-name">Subsector</th>
-                  <th class="num" id="th-sub-atp-full-h">Hombres</th>
-                  <th class="num" id="th-sub-atp-full-m">Mujeres</th>
-                  <th class="num" id="th-sub-atp-full-tot">Total</th>
-                  <th class="num" id="th-sub-atp-full-par">% Paridad (M)</th>
-                  <th class="num" id="th-sub-atp-full-pct">% s/190 M</th>
-                </tr>
-              </thead>
-              <tbody id="tbody-subsectores-atp-full"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- TABLA NO ATP -->
-        <div class="card card-noatp col-noatp">
-          <div class="card-header">
-            <div class="card-title">
-              <span class="badge badge-noatp">NO ATP</span>
-              <span id="txt-sec1-tab-noatp-title">Especialización Productiva en NO ATP (≥0,5 UTAs)</span>
-            </div>
-            <span class="card-subtext" id="txt-sec1-tab-noatp-sub">Base: 232 Mujeres · 459 Hombres (691 Total)</span>
-          </div>
-          <div class="table-responsive" style="max-height: 480px; overflow-y: auto;">
-            <table class="data-table table-noatp">
-              <thead>
-                <tr>
-                  <th id="th-sub-noatp-full-name">Subsector</th>
-                  <th class="num" id="th-sub-noatp-full-h">Hombres</th>
-                  <th class="num" id="th-sub-noatp-full-m">Mujeres</th>
-                  <th class="num" id="th-sub-noatp-full-tot">Total</th>
-                  <th class="num" id="th-sub-noatp-full-par">% Paridad (M)</th>
-                  <th class="num" id="th-sub-noatp-full-pct">% s/232 M</th>
-                </tr>
-              </thead>
-              <tbody id="tbody-subsectores-noatp-full"></tbody>
-            </table>
           </div>
         </div>
       </div>
@@ -1410,7 +1355,7 @@
           <div class="card-header">
             <div class="card-title">
               <span class="badge badge-atp">ATP</span>
-              <span id="txt-sec1-atp-card-title">Subsectores en Mujeres Profesionales</span>
+              <span id="txt-sec1-atp-card-title">Subsectores en Mujeres Profesionales ATP</span>
             </div>
             <span class="card-subtext" id="txt-sec1-atp-base">Base: 190 Mujeres ATP (100%)</span>
           </div>
@@ -1459,7 +1404,7 @@
               <div class="insight-pill-card pill-emerald">
                 <div class="pill-header">
                   <span class="pill-tag tag-emerald">Especialización Productiva</span>
-                  <h4 class="pill-title">Concentración en Ganado Vacuno vs. Diversificación Masculina</h4>
+                  <h4 class="pill-title">Concentración en Ganado Vacuno</h4>
                 </div>
                 <div class="pill-body">
                   <p>En comparación con los hombres, la actividad de las mujeres ATP se concentra en mayor medida en el ganado bovino. El <strong>57% de las mujeres ATP se dedica a explotaciones de vacuno</strong>, principalmente de carne (<strong>44%</strong>) y, en menor medida, de leche (<strong>13%</strong>). A continuación, se sitúan las hortalizas en invernadero (<strong>9%</strong>).</p>
@@ -1508,7 +1453,7 @@
           <div class="card-header">
             <div class="card-title">
               <span class="badge badge-noatp">NO ATP</span>
-              <span id="txt-sec1-noatp-card-title">Subsectores en Explotaciones Comerciales</span>
+              <span id="txt-sec1-noatp-card-title">Subsectores en NO ATP ≥0,5 UTAs</span>
             </div>
             <span class="card-subtext" id="txt-sec1-noatp-base">Base: 232 Mujeres No ATP (≥0,5 UTAs)</span>
           </div>
@@ -1573,7 +1518,6 @@
               <div class="insight-pill-card pill-amber" style="border-top: 3px solid #D97706;">
                 <div class="pill-header">
                   <span class="pill-tag tag-amber">Claves para la Infografía</span>
-                  <h4 class="pill-title">Jerarquía Sectorial y Datos Destacados</h4>
                 </div>
                 <div class="pill-body">
                   <div class="paridad-list">
@@ -1627,7 +1571,7 @@
             <span id="txt-sec2-title">Dimensión y Superficie de las Explotaciones</span>
           </h2>
           <p class="section-desc" id="txt-sec2-desc">
-            Distribución del <strong>% del total de mujeres por estratos de superficie</strong> (0,5-5 ha, 5-20 ha, 20-50 ha, >50 ha). Contraste estructural entre la viabilidad territorial del ATP y el minifundismo en el modelo No ATP.
+            Distribución del <strong>% del total de mujeres por estratos de superficie</strong> (0,5-5 ha, 5-20 ha, 20-50 ha, >50 ha).
           </p>
         </div>
         <div class="section-badge-group">
@@ -1790,16 +1734,7 @@
                 <div class="pill-body">
                   <p>La distribución por superficie es muy similar entre hombres y mujeres NO ATP. En ambos casos predominan claramente las explotaciones muy pequeñas, de <strong>0,5 a 5 hectáreas, que representan el 69% de los hombres y el 75% de las mujeres</strong>.</p>
                   <p>A medida que aumenta la superficie, el peso disminuye rápidamente en ambos géneros: las fincas de 5 a 20 ha suponen el <strong>23% de los hombres y el 20% de las mujeres</strong>, mientras que las de 20 a 50 ha apenas alcanzan el <strong>6% y 5%</strong>, respectivamente.</p>
-                </div>
-              </div>
-
-              <div class="insight-pill-card pill-amber" style="border-top: 3px solid #D97706;">
-                <div class="pill-header">
-                  <span class="pill-tag tag-amber">Gran Escala Testimonial</span>
-                  <h4 class="pill-title">Escasa Presencia en Superficies Superiores a 50 Hectáreas</h4>
-                </div>
-                <div class="pill-body">
-                  <p>Las explotaciones de más de 50 ha tienen un peso extraordinariamente reducido: <strong>2% entre los hombres y solo un 1% entre las mujeres</strong> (apenas 6 titulares en toda la provincia de Bizkaia).</p>
+                  <p>Las explotaciones de más de 50 ha tienen un peso extraordinariamente reducido: <strong>2% entre los hombres y solo un 1% entre las mujeres</strong>.</p>
                   <div class="pill-summary-box summary-amber">
                     <strong>Conclusión:</strong> En el modelo NO ATP comercial, 3 de cada 4 mujeres no alcanzan las 5 hectáreas, reflejando una fragmentación territorial estructural que limita la mecanización y el aprovechamiento de pastos forrajeros.
                   </div>
@@ -1808,16 +1743,6 @@
             </div>
           </div>
         </div>
-      </div>
-
-      <div class="insight-card">
-        <div class="insight-header">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-          <span id="txt-sec2-insight-title">Conclusión Analítica: La Brecha Territorial</span>
-        </div>
-        <p class="insight-text" id="txt-sec2-insight-text">
-          La brecha de superficie es el principal condicionante de rentabilidad. Mientras que el <strong>74,6% de las mujeres No ATP se encuentran atrapadas en el minifundio (&lt;5 ha)</strong> con escasa capacidad de rotación y capitalización, el <strong>67,9% de las mujeres ATP disponen de bases territoriales viables (&gt;5 ha)</strong>, permitiendo el pastoreo intensivo y la rotación forrajera indispensable para la viabilidad económica.
-        </p>
       </div>
     </section>
 
@@ -1833,7 +1758,7 @@
             <span id="txt-sec3-title">Sostenibilidad y Producción Ecológica Oficial (ATP)</span>
           </h2>
           <p class="section-desc" id="txt-sec3-desc">
-            Análisis de la <strong>producción ecológica en las mujeres profesionales ATP</strong> (certificado, parcial y en proceso de certificación). El colectivo No ATP se excluye del cómputo ecológico según las directrices forales.
+            Análisis de la <strong>producción ecológica en las mujeres profesionales ATP</strong>. Las mujeres No ATP se excluyen del cómputo ecológico según las directrices forales.
           </p>
         </div>
         <div class="section-badge-group">
@@ -1857,7 +1782,7 @@
         </div>
         <div class="micro-kpi-box">
           <span class="micro-kpi-val atp-text">54 Proyectos</span>
-          <span class="micro-kpi-lbl">Total Agroecológico ATP · 22 m. y 32 h.</span>
+          <span class="micro-kpi-lbl">Total Ecológico ATP · 22 m. y 32 h.</span>
         </div>
       </div>
 
@@ -1905,7 +1830,7 @@
             <div class="insight-pill-card pill-emerald" style="border-top: 3px solid #059669;">
               <div class="pill-header">
                 <span class="pill-tag tag-emerald">2. Representatividad Sectorial · Modelo Producción Ecológica</span>
-                <h4 class="pill-title">Cuota Femenina en la Producción Agroecológica</h4>
+                <h4 class="pill-title">Cuota Femenina en la Producción Ecológica</h4>
               </div>
               <div class="pill-body">
                 <p>Las mujeres representan el <strong>40,7% de todas las explotaciones ecológicas profesionales</strong> (54 en total: 32 hombres y 22 mujeres).</p>
@@ -1928,10 +1853,10 @@
               <line x1="8" y1="2" x2="8" y2="18"></line>
               <line x1="16" y1="6" x2="16" y2="22"></line>
             </svg>
-            <span id="txt-sec4-title">Distribución Territorial por Comarcas (ADR)</span>
+            <span id="txt-sec4-title">Distribución Territorial por ADRs</span>
           </h2>
           <p class="section-desc" id="txt-sec4-desc">
-            Análisis del <strong>% del total de mujeres por comarca</strong> en las 6 comarcas agrarias de Bizkaia. Revela una divergencia geográfica radical en la localización del talento profesional frente a las explotaciones comerciales no ATP.
+            Análisis del <strong>% del total de mujeres por comarca</strong> en las 6 ADRs de Bizkaia. Revela una divergencia geográfica radical en la localización del talento profesional frente a las explotaciones comerciales no ATP.
           </p>
         </div>
         <div class="section-badge-group">
@@ -2101,16 +2026,6 @@
           </div>
         </div>
       </div>
-
-      <div class="insight-card" style="margin-top: 20px;">
-        <div class="insight-header">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-          <span id="txt-sec4-insight-title">Conclusión Analítica: La Polaridad Geográfica</span>
-        </div>
-        <p class="insight-text" id="txt-sec4-insight-text">
-          Existe una inversión territorial asombrosa: <strong>Enkarterrialde</strong> es el bastión indiscutible del modelo profesional femenino, aglutinando por sí sola el <strong>41,05% de todas las mujeres ATP de Bizkaia</strong> (78 mujeres), debido a su relieve y vocación ganadera extensiva. En cambio, en el colectivo No ATP comercial, la mayor concentración se traslada a <strong>Jata Ondo</strong> con el <strong>26,00%</strong> (261 mujeres), impulsada por la huerta de ribera y la proximidad metropolitana.
-        </p>
-      </div>
     </section>
 
     <!-- BLOQUE 6: EDAD Y RELEVO -->
@@ -2145,7 +2060,7 @@
         </div>
         <div class="micro-kpi-box">
           <span class="micro-kpi-val atp-text">72,6%</span>
-          <span class="micro-kpi-lbl">Madurez Productiva ATP · 41-65 años (138 titulares)</span>
+          <span class="micro-kpi-lbl">Mujeres de 41-65 años ATP (138 titulares)</span>
         </div>
         <div class="micro-kpi-box kpi-emerald">
           <span class="micro-kpi-val atp-text">44,2%</span>
@@ -2173,7 +2088,7 @@
             <div class="atp-subsector-data">
               <div class="metric-hero">
                 <span class="metric-val atp-text">53 años</span>
-                <span class="metric-unit" id="txt-sec6-atp-unit">edad media (frente a 66 en No ATP)</span>
+                <span class="metric-unit" id="txt-sec6-atp-unit">edad media (frente a 64 en No ATP)</span>
               </div>
 
               <div class="segment-list" id="list-edad-atp"></div>
@@ -2200,18 +2115,6 @@
                 </div>
               </div>
 
-              <!-- Píldora Territorial de Edad -->
-              <div class="insight-pill-card pill-emerald" style="border-top: 3px solid #059669; margin-top: 14px;">
-                <div class="pill-header">
-                  <span class="pill-tag tag-emerald">Dinámica Territorial de Relevo</span>
-                  <h4 class="pill-title">Urkiola lidera la juventud y Enkarterrialde la madurez productiva</h4>
-                </div>
-                <div class="pill-body">
-                  <p><strong>Urkiola destaca como la comarca con mayor vitalidad generacional de Bizkaia:</strong> el <strong>31,8% de sus mujeres ATP tienen entre 18 y 40 años</strong> (frente a la media territorial del 17,4%), y no registra ninguna titular mayor de 65 años (edad media de 48,5 años).</p>
-                  <p><strong>Urremendi</strong> se sitúa en segunda posición en dinamismo joven, con un <strong>26,3% de juventud</strong> (5 de 19 mujeres en 18–40 años).</p>
-                  <p>En el plano opuesto, <strong>Enkarterrialde aglutina el núcleo de madurez</strong> (el 44,2% de todas las mujeres maduras de Bizkaia), mientras que <strong>Jata Ondo concentra la mayor proporción de edad avanzada</strong>, con 7 mujeres mayores de 65 años (el 36,8% de todas las mayores de 65 ATP del territorio).</p>
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -2251,7 +2154,6 @@
                 <div class="pill-body">
                   <p>La distribución por edad muestra una <strong>estructura significativamente más envejecida entre las mujeres no ATP que entre los hombres</strong>. En el colectivo femenino (≥0,5 UTAs), más de la mitad se encuentra en el tramo de <strong>mayores de 65 años (51,3% · 119 titulares)</strong>, frente al <strong>27,0% de los hombres (124 titulares)</strong>.</p>
                   <p>En el grupo de 41 a 65 años, los hombres tienen un peso relativo mayor, con un <strong>59,5% (273 titulares), frente al 41,4% de las mujeres (96 titulares)</strong>. En el tramo joven (18 a 40 años), los hombres suponen el <strong>13,5% (62 titulares) y las mujeres el 7,3% (17 titulares)</strong>.</p>
-                  <p>La edad media femenina en este segmento comercial no profesional alcanza los <strong>64 años</strong> (frente a 56 años en hombres), situándose al borde de la edad de jubilación.</p>
                   <div class="pill-summary-box summary-amber">
                     <strong>Dato destacado para la infografía:</strong> El <strong>51,3% de las mujeres NO ATP comerciales supera los 65 años</strong> (frente al 27,0% de los hombres), mientras que <strong>solo el 7,3% tiene entre 18 y 40 años</strong> (17 mujeres en toda Bizkaia).
                   </div>
@@ -2260,16 +2162,6 @@
             </div>
           </div>
         </div>
-      </div>
-
-      <div class="insight-card">
-        <div class="insight-header" style="color: #DC2626;">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-          <span id="txt-sec6-insight-title">Alerta Demográfica: Riesgo Inminente de Abandono</span>
-        </div>
-        <p class="insight-text" id="txt-sec6-insight-text">
-          Existe una brecha generacional de <strong>11 años en la edad media</strong> (53 años en ATP frente a 64 años en No ATP). En el colectivo No ATP (≥0,5 UTAs), <strong>más de la mitad de las mujeres (51,3% - 119 titulares) superan la edad oficial de jubilación</strong>, mientras que las menores de 40 años suponen el 7,3% (17 mujeres). Sin un plan de relevo tutelado, más de 100 explotaciones activas corren riesgo de cese en la presente década.
-        </p>
       </div>
     </section>
 
@@ -2885,7 +2777,7 @@
         "printBtn": "Imprimir Informe",
         "heroBadge": "INFORME FORAL · OBSERVATORIO AGRARIO Y PERSPECTIVA DE GÉNERO · ELABORADO POR AMATERRA",
         "heroTitle": "Situación de las Mujeres en el Sector Agrario de Bizkaia",
-        "heroSubtitle": "Análisis estructural diferenciado y segmentado entre las <strong>Mujeres Profesionales a Título Principal (ATP)</strong> y el colectivo de explotaciones comerciales <strong>No ATP</strong>, basado en los registros oficiales de altas forales de Bizkaia.",
+        "heroSubtitle": "Análisis estructural diferenciado y segmentado entre las <strong>Mujeres Profesionales a Título Principal (ATP)</strong> y el de explotaciones comerciales <strong>No ATP</strong> igual o mayor a 0,5 UTAs, basado en los registros oficiales de la Diputación Foral de Bizkaia.",
         "kpi1Lbl": "Censo Total Bizkaia",
         "kpi1Desc": "3.664 Mujeres (30,2%) | 8.462 Hombres",
         "kpi2Lbl": "NO ATP Mercado (≥0,5 UTAs)",
@@ -2912,12 +2804,12 @@
         "sec1Desc": "Comparativa del <strong>% del total de mujeres por subsectores</strong>. Contraste de especializaciones productivas entre el segmento profesional ATP (190 mujeres) y el segmento No ATP (232 mujeres ≥0,5 UTAs).",
         "sec1ChartTitle": "Comparativa Directa de Especialización Productiva (% de Mujeres en cada colectivo)",
         "sec1ChartBadge": "Top 8 Subsectores",
-        "sec1AtpCardTitle": "Subsectores en Mujeres Profesionales",
+        "sec1AtpCardTitle": "Subsectores en Mujeres Profesionales ATP",
         "sec1AtpBase": "Base: 190 Mujeres ATP (100%)",
         "sec1AtpUnit": "en Bovinos Cría y Carne (83 mujeres)",
         "sec1AtpText": "En el sector ATP destaca además una fuerte presencia en <strong>bovinos de leche (13,2%)</strong> y <strong>hortalizas de invernadero (8,9%)</strong>, sectores de alta exigencia laboral e inversión tecnológica.",
         "sec1AtpBtn": "Mostrar tabla completa de 15 subsectores ATP",
-        "sec1NoatpCardTitle": "Subsectores en Explotaciones Comerciales",
+        "sec1NoatpCardTitle": "Subsectores en NO ATP ≥0,5 UTAs",
         "sec1NoatpBase": "Base: 1.004 Mujeres No ATP (100%)",
         "sec1NoatpUnit": "en Bovinos Cría y Carne (448 mujeres)",
         "sec1NoatpText": "En el colectivo No ATP, el segundo y tercer puesto corresponden al <strong>ovino tradicional (12,2%)</strong> y a explotaciones <strong>no clasificadas (10,4%)</strong>, mientras que el bovino de leche apenas alcanza el 1%.",
@@ -2926,7 +2818,7 @@
         "sec1InsightText": "Aunque el <strong>bovino de carne</strong> es el pilar en ambos grupos (~44%), el perfil ATP profesional muestra una presencia decisiva en <strong>bovinos de leche (13,2% vs 1,0%)</strong> y en <strong>invernadero hortícola (8,9% vs 6,0%)</strong>, actividades con altos requerimientos de capital, tecnología y dedicación plena. En contraste, el colectivo No ATP exhibe una fuerte concentración en <strong>ovino extensivo (12,2%)</strong> y huerta al aire libre no mecanizada (7,8%).",
         "sec2Tag": "INDICADOR ESTRUCTURAL 2",
         "sec2Title": "Dimensión y Superficie de las Explotaciones",
-        "sec2Desc": "Distribución del <strong>% del total de mujeres por estratos de superficie</strong> (0,5-5 ha, 5-20 ha, 20-50 ha, >50 ha). Contraste estructural entre la viabilidad territorial del ATP y el minifundismo en el modelo No ATP.",
+        "sec2Desc": "Distribución del <strong>% del total de mujeres por estratos de superficie</strong> (0,5-5 ha, 5-20 ha, 20-50 ha, >50 ha).",
         "sec2ChartTitle": "Contraste Dimensional: % de Mujeres según Estrato de Hectáreas",
         "sec2ChartBadge": "4 Estratos Oficiales",
         "sec2AtpCardTitle": "Superficie en Mujeres Profesionales",
@@ -2937,11 +2829,9 @@
         "sec2NoatpBase": "Base: 1.004 Mujeres No ATP",
         "sec2NoatpUnit": "en minifundio < 5 hectáreas (749 mujeres)",
         "sec2NoatpText": "Extrema fragmentación: <strong>3 de cada 4 mujeres</strong> no alcanzan las 5 hectáreas, y solo un <strong>0,6%</strong> (6 mujeres en todo Bizkaia) tiene más de 50 ha.",
-        "sec2InsightTitle": "Conclusión Analítica: La Brecha Territorial",
-        "sec2InsightText": "La brecha de superficie es el principal condicionante de rentabilidad. Mientras que el <strong>74,6% de las mujeres No ATP se encuentran atrapadas en el minifundio (&lt;5 ha)</strong> con escasa capacidad de rotación y capitalización, el <strong>67,9% de las mujeres ATP disponen de bases territoriales viables (&gt;5 ha)</strong>, permitiendo el pastoreo intensivo y la rotación forrajera indispensable para la viabilidad económica.",
         "sec3Tag": "INDICADOR ESTRUCTURAL 3",
-        "sec3Title": "Sostenibilidad y Producción Ecológica Oficial",
-        "sec3Desc": "Análisis del <strong>% de ecológico del total de mujeres</strong> (certificado, parcial y en proceso de certificación). El impacto catalizador de la profesionalización sobre la transición verde.",
+        "sec3Title": "Sostenibilidad y Producción Ecológica Oficial (ATP)",
+        "sec3Desc": "Análisis de la <strong>producción ecológica en las mujeres profesionales ATP</strong>. Las mujeres No ATP se excluyen del cómputo ecológico según las directrices forales.",
         "sec3BannerTag": "FACTOR MULTIPLICADOR CLAVE",
         "sec3BannerTitle": "La condición ATP multiplica por 6,5 la tasa de producción ecológica femenina",
         "sec3BannerDesc": "El <strong>11,6%</strong> de las mujeres ATP son ecológicas (22 de 190), frente a solo el <strong>1,8%</strong> en No ATP (18 de 1.004).",
@@ -2957,12 +2847,10 @@
         "sec3NoatpText": "De las 1.004 mujeres comerciales No ATP: solo <strong>13 cuentan con certificado oficial</strong> (1,29%), 2 en parte (0,20%) y 3 en proceso (0,30%).",
         "sec3NoatpNote": "<strong>Peso femenino en No ATP:</strong> Las 18 mujeres representan el <strong>28,6%</strong> de los 63 ecológicos No ATP comerciales (45 hombres y 18 mujeres).",
         "sec4Tag": "INDICADOR ESTRUCTURAL 4",
-        "sec4Title": "Distribución Territorial por Comarcas (ADR)",
-        "sec4Desc": "Análisis del <strong>% del total de mujeres por comarca</strong> en las 6 comarcas agrarias de Bizkaia. Revela una divergencia geográfica radical en la localización del talento profesional frente a las explotaciones no ATP.",
+        "sec4Title": "Distribución Territorial por ADRs",
+        "sec4Desc": "Análisis del <strong>% del total de mujeres por comarca</strong> en las 6 ADRs de Bizkaia. Revela una divergencia geográfica radical en la localización del talento profesional frente a las explotaciones comerciales no ATP.",
         "sec4ChartTitle": "Distribución Comarcal Comparativa: % de Mujeres en cada Comarca",
         "sec4ChartBadge": "6 Comarcas de Bizkaia",
-        "sec4InsightTitle": "Conclusión Analítica: La Polaridad Geográfica",
-        "sec4InsightText": "Existe una inversión territorial asombrosa: <strong>Enkarterrialde</strong> es el bastión indiscutible del modelo profesional femenino, aglutinando por sí sola el <strong>41,05% de todas las mujeres ATP de Bizkaia</strong> (78 mujeres), debido a su relieve y vocación ganadera extensiva. En cambio, en el colectivo No ATP comercial, la mayor concentración se traslada a <strong>Jata Ondo</strong> con el <strong>26,00%</strong> (261 mujeres), impulsada por la huerta de ribera y la proximidad metropolitana.",
         "sec5Tag": "INDICADOR ESTRUCTURAL 5",
         "sec5Title": "Condición Jurídica y Modelos de Titularidad",
         "sec5Desc": "Análisis del <strong>% de forma jurídica dentro del total de mujeres</strong>. Muestra cómo la profesionalización fomenta fórmulas asociativas compartidas frente al individualismo de la persona física.",
@@ -2981,19 +2869,15 @@
         "sec6Desc": "Comparativa de la <strong>edad media</strong> y la distribución de las mujeres en los tramos oficiales: 18-40 años, 41-65 años y mayores de 65 años.",
         "sec6AtpCardTitle": "Demografía Femenina Profesional",
         "sec6AtpBase": "Edad Media: 53 años",
-        "sec6AtpUnit": "edad media (frente a 66 en No ATP)",
+        "sec6AtpUnit": "edad media (frente a 64 en No ATP)",
         "sec6NoatpCardTitle": "Demografía Femenina Comercial",
         "sec6NoatpBase": "Edad Media: 64 años (Base: 232 Mujeres No ATP ≥0,5 UTAs)",
         "sec6NoatpUnit": "edad media (riesgo de cese)",
-        "sec6InsightTitle": "Alerta Demográfica: Riesgo Inminente de Abandono",
-        "sec6InsightText": "Existe una brecha generacional de <strong>11 años en la edad media</strong> (53 años en ATP frente a 64 años en No ATP). En el colectivo No ATP (≥0,5 UTAs), <strong>más de la mitad de las mujeres (51,3% - 119 titulares) superan la edad oficial de jubilación</strong>, mientras que las menores de 40 años suponen el 7,3% (17 mujeres). Sin un plan de relevo tutelado, más de 100 explotaciones activas corren riesgo de cese en la presente década.",
         "footerTitle": "Diputación Foral de Bizkaia · Nekazaritza Saila",
         "footerSource": "Informe Técnico y Demográfico con perspectiva de género · Fuente oficial: Diputación Foral de Bizkaia.",
         "footerAmaterra": "Elaboración técnica, análisis y visualización desarrollados por Amaterra.",
-        "sec1BarAtpTitle": "Top Subsectores en ATP (Hombres vs Mujeres)",
-        "sec1BarNoatpTitle": "Top Subsectores en NO ATP ≥0,5 UTAs (Hombres vs Mujeres)",
-        "sec1TabAtpTitle": "Especialización Productiva en ATP",
-        "sec1TabNoatpTitle": "Especialización Productiva en NO ATP (≥0,5 UTAs)",
+        "sec1BarAtpTitle": "Subsectores en ATP (Hombres vs Mujeres)",
+        "sec1BarNoatpTitle": "Subsectores en NO ATP ≥0,5 UTAs (Hombres vs Mujeres)",
         "sec2ChartAtpTitle": "Estratos de Superficie en ATP (Hombres vs Mujeres)",
         "sec2ChartNoatpTitle": "Estratos en NO ATP ≥0,5 UTAs (Hombres vs Mujeres)",
         "sec4ChartAtpTitle": "Distribución Territorial en ATP (Hombres vs Mujeres)",
@@ -3008,7 +2892,7 @@
         "thPctMujeresAtp": "% Mujeres (de 190)",
         "thPctMujeresNoatp": "% Mujeres (de 232)",
         "ageYoung": "Jóvenes (18 - 40 años)",
-        "ageMid": "Madurez Productiva (41 - 65 años)",
+        "ageMid": "Mujeres (41 - 65 años)",
         "ageOld": "Mayores de 65 años",
         "ageOldAlert": "⚠️ Mayores de 65 años (Jubilación)",
         "hombresPrefix": "Hombres",
@@ -3021,7 +2905,7 @@
         "printBtn": "Txostena Inprimatu",
         "heroBadge": "FORU TXOSTENA · NEKAZARITZA BEHATOKIA ETA GENERO IKUSPEGIA · AMATERRAK EGINA",
         "heroTitle": "Emakumeen Egoera Bizkaiko Nekazaritza Sektorean",
-        "heroSubtitle": "Egitura-azterketa bereizia <strong>Nekazari Profesionalen (ATP)</strong> eta merkataritza-helburuko <strong>Ez-ATP</strong> ustiategien artean, Bizkaiko foru erregistro ofizialetan oinarritua.",
+        "heroSubtitle": "Egitura-azterketa bereizia <strong>Nekazari Profesionalen (ATP)</strong> eta 0,5 UTA edo gehiagoko merkataritza-helburuko <strong>Ez-ATP</strong> ustiategien artean, Bizkaiko Foru Aldundiaren erregistro ofizialetan oinarritua.",
         "kpi1Lbl": "Bizkaiko Errolda Guztira",
         "kpi1Desc": "3.664 Emakume (%30,2) | 8.462 Gizon",
         "kpi2Lbl": "Merkatu-helburuko EZ-ATP (≥0,5 LUA)",
@@ -3048,12 +2932,12 @@
         "sec1Desc": "<strong>Emakumeen guztizkoaren % azpisektoreka</strong> alderaketa. Ekoizpen-espezializazioen kontrastea ATP profesionalen (190 emakume) eta Ez-ATP segmentuaren (1.004 emakume) artean.",
         "sec1ChartTitle": "Ekoizpen-espezializazioaren alderaketa zuzena (% emakumeak talde bakoitzean)",
         "sec1ChartBadge": "Top 8 Azpisektoreak",
-        "sec1AtpCardTitle": "Azpisektoreak Emakume Profesionaletan",
+        "sec1AtpCardTitle": "Azpisektoreak ATP Emakume Profesionaletan",
         "sec1AtpBase": "Oinarria: 190 Emakume ATP (%100)",
         "sec1AtpUnit": "Haragitarako Behian (83 emakume)",
         "sec1AtpText": "ATP sektorean, gainera, presentzia handia dute <strong>esnetarako behiak (%13,2)</strong> eta <strong>berotegiko baratzezaintzak (%8,9)</strong>, lan-eskakizun eta inbertsio teknologiko handiko sektoreak.",
         "sec1AtpBtn": "Erakutsi 15 ATP azpisektoreen taula osoa",
-        "sec1NoatpCardTitle": "Azpisektoreak Merkataritza Ustiategietan",
+        "sec1NoatpCardTitle": "EZ-ATPko Azpisektoreak ≥0,5 LUA",
         "sec1NoatpBase": "Oinarria: 1.004 Emakume Ez-ATP (%100)",
         "sec1NoatpUnit": "Haragitarako Behian (448 emakume)",
         "sec1NoatpText": "Ez-ATP taldean, bigarren eta hirugarren postuak <strong>ardi tradizionalari (%12,2)</strong> eta <strong>sailkatu gabeko ustiategiei (%10,4)</strong> dagozkie; esnetarako behiak, berriz, apenas iristen den %1era.",
@@ -3062,7 +2946,7 @@
         "sec1InsightText": "Haragitarako behia bi taldeetan funtsezkoa den arren (~%44), ATP profil profesionalak presentzia erabakigarria du <strong>esnetarako behian (%13,2 vs %1,0)</strong> eta <strong>berotegiko baratzezaintzan (%8,9 vs %6,0)</strong>, kapital, teknologia eta dedikazio osoa eskatzen duten jarduerak. Aitzitik, Ez-ATP taldeak kontzentrazio handia du <strong>ardi estentsiboan (%12,2)</strong> eta aire zabaleko baratze ez-mekanizatuan (%7,8).",
         "sec2Tag": "EGITURA-ADIERAZLEA 2",
         "sec2Title": "Ustiategien Dimentsioa eta Azalera",
-        "sec2Desc": "<strong>Emakumeen guztizkoaren % azalera-estratuen arabera</strong> (0,5-5 ha, 5-20 ha, 20-50 ha, >50 ha). ATPren lurralde-bideragarritasunaren eta Ez-ATP ereduaren lurzoru-zatikatzearen (minifundismoaren) arteko egitura-kontrastea.",
+        "sec2Desc": "<strong>Emakumeen guztizkoaren % azalera-estratuen arabera</strong> (0,5-5 ha, 5-20 ha, 20-50 ha, >50 ha).",
         "sec2ChartTitle": "Dimentsio-kontrastea: Emakumeen % hektarea-estratuaren arabera",
         "sec2ChartBadge": "4 Estratu Ofizialak",
         "sec2AtpCardTitle": "Azalera Emakume Profesionaletan",
@@ -3073,11 +2957,9 @@
         "sec2NoatpBase": "Oinarria: 1.004 Emakume Ez-ATP",
         "sec2NoatpUnit": "5 hektarea baino gutxiagoko lursailetan (749 emakume)",
         "sec2NoatpText": "Muturreko zatikatzea: <strong>4 emakumetik 3k</strong> ez dute 5 hektarea lortzen, eta <strong>%0,6k</strong> baino ez (6 emakume Bizkaia osoan) ditu 50 ha baino gehiago.",
-        "sec2InsightTitle": "Ondorio Analitikoa: Lurralde Arrakala",
-        "sec2InsightText": "Azalera-arrakala da errentagarritasunaren baldintzatzaile nagusia. <strong>Ez-ATP emakumeen %74,6 lursail txikietan (&lt;5 ha) harrapatuta</strong> dagoen bitartean, txandakatze eta kapitalizazio ahalmen txikiarekin, <strong>ATP emakumeen %67,9k lur-oinarri bideragarriak (&gt;5 ha)</strong> ditu, bideragarritasun ekonomikorako ezinbestekoa den bazka-txandaketa eta artzaintza ahalbidetuz.",
         "sec3Tag": "EGITURA-ADIERAZLEA 3",
-        "sec3Title": "Iraunkortasuna eta Ekoizpen Ekologiko Ofiziala",
-        "sec3Desc": "<strong>Emakumeen guztizkoaren % ekologikoan</strong> azterketa (ziurtatua, zati bat eta trantsizioan). Profesionalizazioak trantsizio berdean duen eragin bideratzailea.",
+        "sec3Title": "Iraunkortasuna eta Ekoizpen Ekologiko Ofiziala (ATP)",
+        "sec3Desc": "<strong>ATP emakume profesionalen ekoizpen ekologikoaren</strong> azterketa. Ez-ATP emakumeak konputu ekologikotik kanpo geratzen dira foru-jarraibideen arabera.",
         "sec3BannerTag": "FAKTORE BIDERKATZAILE NAGUSIA",
         "sec3BannerTitle": "ATP izaerak 6,5 aldiz biderkatzen du emakumeen ekoizpen ekologikoaren tasa",
         "sec3BannerDesc": "ATP emakumeen <strong>%11,6</strong> ekologikoak dira (190tik 22), Ez-ATP-ko <strong>%1,8aren</strong> aldean (1.004tik 18).",
@@ -3093,12 +2975,10 @@
         "sec3NoatpText": "Ez-ATPko 1.004 emakumeetatik: <strong>13k baino ez dute ziurtagiri ofiziala</strong> (%1,29), 2k zati batean (%0,20) eta 3k prozesuan (%0,30).",
         "sec3NoatpNote": "<strong>Emakumeen pisua Ez-ATPn:</strong> 18 emakume horiek 63 ustiategi ekologiko komertzialen <strong>%28,6</strong> dira (45 gizon eta 18 emakume).",
         "sec4Tag": "EGITURA-ADIERAZLEA 4",
-        "sec4Title": "Lurralde Banaketa Eskualdeka (LGE)",
-        "sec4Desc": "<strong>Emakumeen guztizkoaren % eskualdeka</strong> Bizkaiko 6 nekazaritza-eskualdeetan. Dibergentzia geografiko handia erakusten du talentu profesionalaren eta Ez-ATP ustiategien artean.",
+        "sec4Title": "Lurralde Banaketa LGEen arabera",
+        "sec4Desc": "<strong>Emakumeen guztizkoaren % eskualdeka</strong> Bizkaiko 6 LGEetan. Dibergentzia geografiko handia erakusten du talentu profesionalaren eta Ez-ATP merkataritza-ustiategien artean.",
         "sec4ChartTitle": "Eskualdeetako banaketa konparatua: Emakumeen % eskualde bakoitzean",
         "sec4ChartBadge": "Bizkaiko 6 Eskualdeak",
-        "sec4InsightTitle": "Ondorio Analitikoa: Polaritate Geografikoa",
-        "sec4InsightText": "Lurralde-alderantzikatze harrigarria dago: <strong>Enkarterrialde</strong> da emakume profesionalen gotorleku nagusia, Bizkaiko emakume ATP guztien <strong>%41,05</strong> biltzen baitu (78 emakume), bertako erliebe eta abeltzaintza-bokazioari esker. Aitzitik, Ez-ATP talde komertzialean kontzentraziorik handiena <strong>Jata Ondora</strong> lekualdatzen da (<strong>%26,00</strong>, 261 emakume), ibai-ertzeko baratzezaintzak eta hiri-hurbiltasunak bultzatuta.",
         "sec5Tag": "EGITURA-ADIERAZLEA 5",
         "sec5Title": "Egoera Juridikoa eta Titulartasun Ereduak",
         "sec5Desc": "<strong>Forma juridikoaren % emakumeen guztizkoaren barruan</strong> azterketa. Profesionalizazioak elkartze-formulak nola sustatzen dituen erakusten du pertsona fisikoaren indibidualismoaren aurrean.",
@@ -3117,19 +2997,15 @@
         "sec6Desc": "<strong>Batez besteko adinaren</strong> eta emakumeen banaketaren konparaketa tarte ofizialetan: 18-40 urte, 41-65 urte eta 65 urtetik gorakoak.",
         "sec6AtpCardTitle": "Emakume Profesionalen Demografia",
         "sec6AtpBase": "Batez Besteko Adina: 53 urte",
-        "sec6AtpUnit": "batez besteko adina (Ez-ATP-ko 66 urteen aldean)",
+        "sec6AtpUnit": "batez besteko adina (Ez-ATP-ko 64 urteen aldean)",
         "sec6NoatpCardTitle": "Merkataritza Emakumeen Demografia",
-        "sec6NoatpBase": "Batez Besteko Adina: 66 urte",
+        "sec6NoatpBase": "Batez Besteko Adina: 64 urte",
         "sec6NoatpUnit": "batez besteko adina (uzteko arriskua)",
-        "sec6InsightTitle": "Alerta Demografikoa: Berehalako Uzte Arriskua",
-        "sec6InsightText": "Belaunaldi-arrakala handia dago, <strong>13 urteko aldearekin batez besteko adinean</strong> (53 urte ATPn eta 66 urte Ez-ATPn). Ez-ATP taldean, <strong>emakumeen ia hiru laurdenak (%74,2 - 745 titular) erretiratzeko adin ofiziala gainditzen du</strong>; 40 urtetik beherakoak, berriz, apenas dira %5,8 (58 emakume). Errelebo-planik gabe, 700 ustiategi baino gehiago desagertzeko arriskuan daude hamarkada honetan.",
         "footerTitle": "Bizkaiko Foru Aldundia · Nekazaritza Saila",
         "footerSource": "Foru Txosten Tekniko eta Demografikoa genero ikuspegiarekin · Iturri ofiziala: Bizkaiko Foru Aldundia.",
         "footerAmaterra": "Elaborazio teknikoa, analisia eta bistaratzea Amaterrak garatua.",
-        "sec1BarAtpTitle": "ATPko Azpisektore Nagusiak (Gizonak vs Emakumeak)",
-        "sec1BarNoatpTitle": "EZ-ATPko Azpisektore Nagusiak ≥0,5 LUA (Gizonak vs Emakumeak)",
-        "sec1TabAtpTitle": "Espezializazio Produktiboa ATPn",
-        "sec1TabNoatpTitle": "Espezializazio Produktiboa EZ-ATPn (≥0,5 LUA)",
+        "sec1BarAtpTitle": "ATPko Azpisektoreak (Gizonak vs Emakumeak)",
+        "sec1BarNoatpTitle": "EZ-ATPko Azpisektoreak ≥0,5 LUA (Gizonak vs Emakumeak)",
         "sec2ChartAtpTitle": "Azalera-Estratuak ATPn (Gizonak vs Emakumeak)",
         "sec2ChartNoatpTitle": "Azalera-Estratuak EZ-ATPn ≥0,5 LUA (Gizonak vs Emakumeak)",
         "sec4ChartAtpTitle": "Lurralde-Banaketa ATPn (Gizonak vs Emakumeak)",
@@ -3144,7 +3020,7 @@
         "thPctMujeresAtp": "% Emakumeak (190tik)",
         "thPctMujeresNoatp": "% Emakumeak (232tik)",
         "ageYoung": "Gazteak (18 - 40 urte)",
-        "ageMid": "Helduaro Produktiboa (41 - 65 urte)",
+        "ageMid": "Emakumeak (41 - 65 urte)",
         "ageOld": "65 urtetik gorakoak",
         "ageOldAlert": "⚠️ 65 urtetik gorakoak (Erretiratzea)",
         "hombresPrefix": "Gizonak",
@@ -3318,21 +3194,6 @@
 
       setElText('txt-sec1-bar-atp-title', t.sec1BarAtpTitle);
       setElText('txt-sec1-bar-noatp-title', t.sec1BarNoatpTitle);
-      setElText('txt-sec1-tab-atp-title', t.sec1TabAtpTitle);
-      setElText('txt-sec1-tab-noatp-title', t.sec1TabNoatpTitle);
-      setElText('th-sub-atp-full-name', t.thSubsector);
-      setElText('th-sub-atp-full-h', t.thHombres);
-      setElText('th-sub-atp-full-m', t.thMujeres);
-      setElText('th-sub-atp-full-tot', t.thTotal);
-      setElText('th-sub-atp-full-par', t.thParidad);
-      setElText('th-sub-atp-full-pct', t.thPctS190);
-
-      setElText('th-sub-noatp-full-name', t.thSubsector);
-      setElText('th-sub-noatp-full-h', t.thHombres);
-      setElText('th-sub-noatp-full-m', t.thMujeres);
-      setElText('th-sub-noatp-full-tot', t.thTotal);
-      setElText('th-sub-noatp-full-par', t.thParidad);
-      setElText('th-sub-noatp-full-pct', t.thPctS232);
 
       setElText('txt-sec2-chart-atp-title', t.sec2ChartAtpTitle);
       setElText('txt-sec2-chart-noatp-title', t.sec2ChartNoatpTitle);
@@ -3349,8 +3210,6 @@
       setElText('txt-sec2-atp-base', t.sec2AtpBase);
       setElText('txt-sec2-noatp-card-title', t.sec2NoatpCardTitle);
       setElText('txt-sec2-noatp-base', t.sec2NoatpBase);
-      setElText('txt-sec2-insight-title', t.sec2InsightTitle);
-      setElHtml('txt-sec2-insight-text', t.sec2InsightText);
 
       // Bloque 3
       setElText('txt-sec3-tag', t.sec3Tag);
@@ -3368,8 +3227,6 @@
       setElHtml('txt-sec4-desc', t.sec4Desc);
       setElText('txt-sec4-chart-title', t.sec4ChartTitle);
       setElText('txt-sec4-chart-badge', t.sec4ChartBadge);
-      setElText('txt-sec4-insight-title', t.sec4InsightTitle);
-      setElHtml('txt-sec4-insight-text', t.sec4InsightText);
 
       // Bloque 5
       setElText('txt-sec6-tag', t.sec6Tag);
@@ -3381,8 +3238,6 @@
       setElText('txt-sec6-noatp-card-title', t.sec6NoatpCardTitle);
       setElText('txt-sec6-noatp-base', t.sec6NoatpBase);
       setElText('txt-sec6-noatp-unit', t.sec6NoatpUnit);
-      setElText('txt-sec6-insight-title', t.sec6InsightTitle);
-      setElHtml('txt-sec6-insight-text', t.sec6InsightText);
 
       // Footer
       setElText('txt-footer-title', t.footerTitle);
@@ -3412,57 +3267,15 @@
       return name;
     }
 
-    // 1. RENDER SUBSECTORES & PARALLEL TABLES
+    // 1. RENDER SUBSECTORES
     function renderSubsectores() {
-      const atpTbodyFull = document.getElementById('tbody-subsectores-atp-full');
-      const noatpTbodyFull = document.getElementById('tbody-subsectores-noatp-full');
       const noatpList = document.getElementById('list-subsectores-noatp');
       const t = I18N[CURRENT_LANG] || I18N.es;
       const mLabel = CURRENT_LANG === 'eu' ? 'em.' : 'm.';
 
-      if (atpTbodyFull) atpTbodyFull.innerHTML = '';
-      if (noatpTbodyFull) noatpTbodyFull.innerHTML = '';
       if (noatpList) noatpList.innerHTML = '';
 
-      const atpSorted = [...DATA_EXCEL.ATP.subsectores].sort((a,b) => b.pct_m_de_190 - a.pct_m_de_190);
       const noatpSorted = [...DATA_EXCEL.No_ATP.subsectores].sort((a,b) => (b.m / 232) - (a.m / 232));
-
-      // Llenar tabla paralela ATP completa (15 subsectores)
-      if (atpTbodyFull) {
-        atpSorted.forEach(s => {
-          const tot = s.h + s.m;
-          const paridad = tot > 0 ? ((s.m / tot) * 100).toFixed(1) : '0.0';
-          atpTbodyFull.innerHTML += `
-            <tr>
-              <td style="font-weight:600; color:var(--slate-800);">${translateName(s.nombre)}</td>
-              <td class="num">${s.h}</td>
-              <td class="num" style="color:#065F46; font-weight:700;">${s.m}</td>
-              <td class="num">${tot}</td>
-              <td class="num" style="color:#047857; font-weight:700;">${paridad}%</td>
-              <td class="num pct-cell" style="color:#047857;">${s.pct_m_de_190}%</td>
-            </tr>
-          `;
-        });
-      }
-
-      // Llenar tabla paralela NO ATP completa (18 subsectores)
-      if (noatpTbodyFull) {
-        noatpSorted.forEach(s => {
-          const tot = s.h + s.m;
-          const paridad = tot > 0 ? ((s.m / tot) * 100).toFixed(1) : '0.0';
-          const pct232 = ((s.m / 232) * 100).toFixed(1);
-          noatpTbodyFull.innerHTML += `
-            <tr>
-              <td style="font-weight:600; color:var(--slate-800);">${translateName(s.nombre)}</td>
-              <td class="num">${s.h}</td>
-              <td class="num" style="color:#92400E; font-weight:700;">${s.m}</td>
-              <td class="num">${tot}</td>
-              <td class="num" style="color:#D97706; font-weight:700;">${paridad}%</td>
-              <td class="num pct-cell" style="color:#D97706;">${pct232}%</td>
-            </tr>
-          `;
-        });
-      }
 
       // Ranking Top 5 en tarjeta NO ATP
       if (noatpList) {
