@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Situación de las Mujeres en el Sector Agrario de Bizkaia (Reporte II) | Emakumeen Egoera Bizkaiko Nekazaritza Sektorean</title>
+  <title>Situación de las Mujeres en el Sector Agrario de Bizkaia | Emakumeen Egoera Bizkaiko Nekazaritza Sektorean</title>
   
   <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -435,7 +435,7 @@
       gap: 5px;
       padding: 4px 10px;
       border-radius: 6px;
-      font-size: 11.5px;
+      font-size: 11.5px; white-space: nowrap; flex-shrink: 0;
       font-weight: 700;
       letter-spacing: 0.3px;
     }
@@ -891,6 +891,15 @@
     }
 
     /* Print styling */
+    @media (max-width: 640px) {
+      .view-modes, .nav-shortcuts, .section-header, .section-badge-group, .card-header, .footer-links { flex-wrap: wrap; }
+      .section-header { gap: 10px; }
+      .badge { white-space: normal; flex-shrink: 1; }
+      .card-header .badge { white-space: nowrap; flex-shrink: 0; }
+      .view-modes, .nav-shortcuts { max-width: 100%; }
+      .control-panel { position: static; }
+    }
+
     @media print {
       .gov-bar, .control-panel, .btn-toggle-expand, .print-btn {
         display: none !important;
@@ -1236,18 +1245,14 @@
         <span class="dot dot-dual"></span>
         <span id="txt-hero-badge">INFORME FORAL · OBSERVATORIO AGRARIO Y PERSPECTIVA DE GÉNERO · ELABORADO POR AMATERRA</span>
       </div>
-      <h1 class="hero-title" id="txt-hero-title">
-        Situación de las Mujeres en el Sector Agrario de Bizkaia
-      </h1>
-      <p class="hero-subtitle" id="txt-hero-subtitle">
-        Análisis estructural diferenciado y segmentado entre las <strong>Mujeres Profesionales a Título Principal (ATP)</strong> y el de explotaciones comerciales <strong>No ATP</strong> igual o mayor a 0,5 UTAs, basado en los registros oficiales de la Diputación Foral de Bizkaia.
-      </p>
+      <h1 class="hero-title" id="txt-hero-title">Situación de las Mujeres en el Sector Agrario de Bizkaia</h1>
+      <p class="hero-subtitle" id="txt-hero-subtitle">Análisis diferenciado de las <strong>Mujeres Profesionales a Título Principal (ATP)</strong> y de las explotaciones <strong>No ATP</strong> con fines de mercado de 0,5 UTAs o más, basado en los registros oficiales de la Diputación Foral de Bizkaia.</p>
 
       <div class="hero-stats-row">
         <div class="hero-stat">
           <div class="hero-stat-label" id="txt-kpi1-lbl">Censo Total Bizkaia</div>
-          <div class="hero-stat-val">12.126</div>
-          <div class="hero-stat-desc" id="txt-kpi1-desc">3.664 Mujeres (30,2%) | 8.462 Hombres</div>
+          <div class="hero-stat-val">12.128</div>
+          <div class="hero-stat-desc" id="txt-kpi1-desc">3.664 Mujeres (30,2%) | 8.464 Hombres</div>
         </div>
         <div class="hero-stat" style="border-left: 3px solid #F59E0B;">
           <div class="hero-stat-label" id="txt-kpi2-lbl">NO ATP Mercado (≥0,5 UTAs)</div>
@@ -1307,9 +1312,7 @@
             </svg>
             <span id="txt-sec1-title">Distribución por Subsectores Productivos</span>
           </h2>
-          <p class="section-desc" id="txt-sec1-desc">
-            Comparativa del <strong>% del total de mujeres por subsectores</strong>. Contraste de especializaciones productivas entre el segmento profesional ATP (190 mujeres) y el segmento No ATP (232 mujeres ≥0,5 UTAs).
-          </p>
+          <p class="section-desc" id="txt-sec1-desc">Comparativa del <strong>% del total de mujeres por subsectores</strong>. Contraste de especializaciones productivas entre el segmento profesional ATP (190 mujeres) y el segmento No ATP (232 mujeres ≥0,5 UTAs).</p>
         </div>
         <div class="section-badge-group">
           <span class="badge badge-atp" id="badge-atp-pill-1">ATP: 190 Mujeres</span>
@@ -1326,7 +1329,7 @@
               <span class="badge badge-atp">ATP</span>
               <span id="txt-sec1-bar-atp-title">Subsectores en ATP (Hombres vs Mujeres)</span>
             </div>
-            <span class="card-subtext">Base: 190 M · 339 H</span>
+            <span class="card-subtext" data-i18n="t001">Base: 190 M · 339 H</span>
           </div>
           <div class="chart-box" style="height: 310px;">
             <canvas id="chartSubsectoresBarATP"></canvas>
@@ -1337,10 +1340,10 @@
         <div class="card card-noatp col-noatp">
           <div class="card-header">
             <div class="card-title">
-              <span class="badge badge-noatp">NO ATP</span>
+              <span class="badge badge-noatp" data-i18n="tNo">NO ATP</span>
               <span id="txt-sec1-bar-noatp-title">Subsectores en NO ATP ≥0,5 UTAs (Hombres vs Mujeres)</span>
             </div>
-            <span class="card-subtext">Base: 232 M · 459 H</span>
+            <span class="card-subtext" data-i18n="t002">Base: 232 M · 459 H</span>
           </div>
           <div class="chart-box" style="height: 310px;">
             <canvas id="chartSubsectoresBarNoATP"></canvas>
@@ -1363,20 +1366,20 @@
           <!-- Micro KPIs de síntesis sectorial -->
           <div class="micro-kpi-grid">
             <div class="micro-kpi-box kpi-emerald">
-              <span class="micro-kpi-val">43,7%</span>
-              <span class="micro-kpi-lbl">Bovino Carne (83 mujeres)</span>
+              <span class="micro-kpi-val" data-i18n="t133">43,7%</span>
+              <span class="micro-kpi-lbl" data-i18n="t003">Bovino Carne (83 mujeres)</span>
             </div>
             <div class="micro-kpi-box kpi-purple">
-              <span class="micro-kpi-val">71,4%</span>
-              <span class="micro-kpi-lbl">Caprino (Liderazgo Femenino)</span>
+              <span class="micro-kpi-val" data-i18n="t134">71%</span>
+              <span class="micro-kpi-lbl" data-i18n="t004">Caprino (Liderazgo Femenino)</span>
             </div>
             <div class="micro-kpi-box kpi-purple">
-              <span class="micro-kpi-val">50% / 50%</span>
-              <span class="micro-kpi-lbl">Porcino y Frutícola (Paridad)</span>
+              <span class="micro-kpi-val" data-i18n="t018">50% / 50%</span>
+              <span class="micro-kpi-lbl" data-i18n="t005">Porcino y Frutícola (Paridad)</span>
             </div>
             <div class="micro-kpi-box kpi-emerald">
-              <span class="micro-kpi-val">47,8%</span>
-              <span class="micro-kpi-lbl">Aves Ponedoras (Paridad Técnica)</span>
+              <span class="micro-kpi-val" data-i18n="t135">48%</span>
+              <span class="micro-kpi-lbl" data-i18n="t006">Aves Ponedoras (Paridad Técnica)</span>
             </div>
           </div>
 
@@ -1386,15 +1389,15 @@
             <div class="atp-subsector-data">
               <div class="subsector-side-title">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 10 10"/></svg>
-                <span id="txt-sec1-atp-donut-title">Distribución por Subsectores (Estructura de Anillo)</span>
+                <span id="txt-sec1-atp-donut-title" data-i18n="t007">Distribución por Subsectores</span>
               </div>
 
               <div class="donut-container">
                 <canvas id="chartSubsectoresDonutATP"></canvas>
               </div>
 
-              <div class="pill-summary-box summary-emerald" style="margin-top: 12px; font-size: 12.5px;">
-                <strong>Concentración vacuna:</strong> Carne (43,7%) y leche (13,2%) aglutinan el <strong>56,8%</strong> de las 190 mujeres profesionales.
+              <div class="pill-summary-box summary-emerald" style="margin-top: 12px; font-size: 12.5px;" data-i18n="t008">
+                <strong>Concentración vacuna:</strong> Carne (43,7%) y leche (13,2%) reúnen al <strong>57%</strong> de las 190 mujeres profesionales.
               </div>
             </div>
 
@@ -1403,13 +1406,13 @@
               <!-- Píldora 1: Especialización en Vacuno -->
               <div class="insight-pill-card pill-emerald">
                 <div class="pill-header">
-                  <span class="pill-tag tag-emerald">Especialización Productiva</span>
-                  <h4 class="pill-title">Concentración en Ganado Vacuno</h4>
+                  <span class="pill-tag tag-emerald" data-i18n="t009">Especialización Productiva</span>
+                  <h4 class="pill-title" data-i18n="t010">Concentración en Ganado Vacuno</h4>
                 </div>
                 <div class="pill-body">
-                  <p>En comparación con los hombres, la actividad de las mujeres ATP se concentra en mayor medida en el ganado bovino. El <strong>57% de las mujeres ATP se dedica a explotaciones de vacuno</strong>, principalmente de carne (<strong>44%</strong>) y, en menor medida, de leche (<strong>13%</strong>). A continuación, se sitúan las hortalizas en invernadero (<strong>9%</strong>).</p>
-                  <p>En el caso de los hombres ATP, aunque el vacuno también representa una parte importante de la actividad (47%), su distribución es algo más diversa: el <strong>33%</strong> se dedica al vacuno de carne, el <strong>14%</strong> al vacuno de leche y un <strong>19% a las hortalizas en invernadero</strong>.</p>
-                  <div class="pill-summary-box summary-emerald">
+                  <p data-i18n="t011">En comparación con los hombres, la actividad de las mujeres ATP se concentra en mayor medida en el ganado bovino. El <strong>57% de las mujeres ATP se dedica a explotaciones de vacuno</strong>, principalmente de carne (<strong>44%</strong>) y, en menor medida, de leche (<strong>13%</strong>). A continuación, se sitúan las hortalizas en invernadero (<strong>9%</strong>).</p>
+                  <p data-i18n="t012">En el caso de los hombres ATP, aunque el vacuno también representa una parte importante de la actividad (47%), su distribución es algo más diversa: el <strong>33%</strong> se dedica al vacuno de carne, el <strong>14%</strong> al vacuno de leche y un <strong>19% a las hortalizas en invernadero</strong>.</p>
+                  <div class="pill-summary-box summary-emerald" data-i18n="t013">
                     <strong>Conclusión:</strong> Se muestra una mayor concentración de la actividad de las mujeres ATP en el sector bovino, mientras que entre los hombres existe una distribución algo más diversificada, con un peso relevante también de la horticultura en invernadero.
                   </div>
                 </div>
@@ -1418,29 +1421,29 @@
               <!-- Píldora 2: Paridad y Pequeños Animales -->
               <div class="insight-pill-card pill-purple">
                 <div class="pill-header">
-                  <span class="pill-tag tag-purple">Perspectiva de Género</span>
-                  <h4 class="pill-title">Distribución por Género: Liderazgo en Pequeños Animales y Paridad</h4>
+                  <span class="pill-tag tag-purple" data-i18n="t014">Perspectiva de Género</span>
+                  <h4 class="pill-title" data-i18n="t015">Distribución por Género: Liderazgo en Pequeños Animales y Paridad</h4>
                 </div>
                 <div class="pill-body">
-                  <p>Si revisamos los datos poniendo el foco en cómo se distribuyen los distintos subsectores según el género de las personas titulares, se observa que, en la mayoría de ellos, los hombres tienen una mayor presencia. Sin embargo, surgen claras excepciones de liderazgo femenino y equilibrio:</p>
+                  <p data-i18n="t016">Si revisamos los datos poniendo el foco en cómo se distribuyen los distintos subsectores según el género de las personas titulares, se observa que, en la mayoría de ellos, los hombres tienen una mayor presencia. Sin embargo, surgen claras excepciones de liderazgo femenino y equilibrio:</p>
                   
                   <div class="paridad-list">
                     <div class="paridad-item">
-                      <span class="paridad-badge badge-green">71% Mujeres</span>
-                      <div><strong>Explotaciones de caprinos:</strong> Principal excepción sectorial, donde las mujeres representan el 71% de los proyectos frente al 29% masculino.</div>
+                      <span class="paridad-badge badge-green" data-i18n="t017">71% Mujeres</span>
+                      <div data-i18n="t020"><strong>Explotaciones de caprinos:</strong> Principal excepción sectorial, donde las mujeres representan el 71% de los proyectos frente al 29% masculino (7 explotaciones en total).</div>
                     </div>
                     <div class="paridad-item">
-                      <span class="paridad-badge badge-blue">50% / 50%</span>
-                      <div><strong>Porcino y Fruticultura:</strong> Distribución en paridad equilibrada; hombres y mujeres representan exactamente el 50% de las titularidades en ambos casos.</div>
+                      <span class="paridad-badge badge-blue" data-i18n="t018">50% / 50%</span>
+                      <div data-i18n="t021"><strong>Porcino y Fruticultura:</strong> Distribución en paridad; hombres y mujeres representan el 50% de las titularidades en ambos casos (2 y 18 explotaciones, respectivamente).</div>
                     </div>
                     <div class="paridad-item">
-                      <span class="paridad-badge badge-purple">48% Mujeres</span>
-                      <div><strong>Aves ponedoras:</strong> Distribución prácticamente equilibrada, con un 48% de proyectos correspondientes a mujeres y un 52% a hombres.</div>
+                      <span class="paridad-badge badge-purple" data-i18n="t019">48% Mujeres</span>
+                      <div data-i18n="t022"><strong>Aves ponedoras:</strong> Distribución prácticamente equilibrada, con un 48% de proyectos correspondientes a mujeres y un 52% a hombres.</div>
                     </div>
                   </div>
 
-                  <div class="pill-summary-box summary-purple">
-                    <strong>Conclusión infográfica:</strong> Los datos apuntan a una <strong>mayor presencia relativa de las mujeres en aquellos subsectores vinculados a pequeños animales</strong>.
+                  <div class="pill-summary-box summary-purple" data-i18n="t023">
+                    <strong>Conclusión:</strong> Los datos apuntan a una <strong>mayor presencia relativa de las mujeres en aquellos subsectores vinculados a pequeños animales</strong>.
                   </div>
                 </div>
               </div>
@@ -1452,7 +1455,7 @@
         <div class="card card-noatp col-noatp">
           <div class="card-header">
             <div class="card-title">
-              <span class="badge badge-noatp">NO ATP</span>
+              <span class="badge badge-noatp" data-i18n="tNo">NO ATP</span>
               <span id="txt-sec1-noatp-card-title">Subsectores en NO ATP ≥0,5 UTAs</span>
             </div>
             <span class="card-subtext" id="txt-sec1-noatp-base">Base: 232 Mujeres No ATP (≥0,5 UTAs)</span>
@@ -1461,20 +1464,20 @@
           <!-- Micro KPIs de síntesis sectorial NO ATP (≥0,5 UTAs) -->
           <div class="micro-kpi-grid">
             <div class="micro-kpi-box kpi-amber">
-              <span class="micro-kpi-val">66,8%</span>
-              <span class="micro-kpi-lbl">Bovino Carne (155 mujeres)</span>
+              <span class="micro-kpi-val" data-i18n="t136">66,8%</span>
+              <span class="micro-kpi-lbl" data-i18n="t024">Bovino Carne (155 mujeres)</span>
             </div>
             <div class="micro-kpi-box kpi-amber">
-              <span class="micro-kpi-val">8,2%</span>
-              <span class="micro-kpi-lbl">Huerta Invernadero (19 mujeres)</span>
+              <span class="micro-kpi-val" data-i18n="t137">8,2%</span>
+              <span class="micro-kpi-lbl" data-i18n="t025">Huerta Invernadero (19 mujeres)</span>
             </div>
             <div class="micro-kpi-box kpi-amber">
-              <span class="micro-kpi-val">7,8%</span>
-              <span class="micro-kpi-lbl">Ovinos (18 mujeres)</span>
+              <span class="micro-kpi-val" data-i18n="t138">7,8%</span>
+              <span class="micro-kpi-lbl" data-i18n="t026">Ovinos (18 mujeres)</span>
             </div>
             <div class="micro-kpi-box kpi-amber">
-              <span class="micro-kpi-val">5,2%</span>
-              <span class="micro-kpi-lbl">Viticultura (12 mujeres)</span>
+              <span class="micro-kpi-val" data-i18n="t139">5,2%</span>
+              <span class="micro-kpi-lbl" data-i18n="t027">Viticultura (12 mujeres)</span>
             </div>
           </div>
 
@@ -1484,15 +1487,15 @@
             <div class="atp-subsector-data">
               <div class="subsector-side-title">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 10 10"/></svg>
-                <span id="txt-sec1-noatp-donut-title">Distribución por Subsectores (Estructura de Anillo)</span>
+                <span id="txt-sec1-noatp-donut-title" data-i18n="t007">Distribución por Subsectores</span>
               </div>
 
               <div class="donut-container">
                 <canvas id="chartSubsectoresDonutNoATP"></canvas>
               </div>
 
-              <div class="pill-summary-box summary-amber" style="margin-top: 12px; font-size: 12.5px;">
-                <strong>Alta concentración:</strong> Dos tercios de las titulares (66,8% · 155 m.) se concentran en vacuno de carne, complementadas por huerta de invernadero (8,2%) y ovino (7,8%).
+              <div class="pill-summary-box summary-amber" style="margin-top: 12px; font-size: 12.5px;" data-i18n="t028">
+                <strong>Alta concentración:</strong> Dos tercios de las titulares (66,8% · 155 m.) se concentran en vacuno de carne; a distancia siguen la huerta de invernadero (8,2%) y el ovino (7,8%).
               </div>
             </div>
 
@@ -1501,42 +1504,42 @@
               <!-- Píldora 1: Concentración en Bovino de Carne -->
               <div class="insight-pill-card pill-amber">
                 <div class="pill-header">
-                  <span class="pill-tag tag-amber">Patrón Productivo Mayoritario</span>
-                  <h4 class="pill-title">Concentración en Vacuno de Carne y Estructura por Género</h4>
+                  <span class="pill-tag tag-amber" data-i18n="t029">Patrón Productivo Mayoritario</span>
+                  <h4 class="pill-title" data-i18n="t030">Concentración en Vacuno de Carne y Estructura por Género</h4>
                 </div>
                 <div class="pill-body">
-                  <p>Entre las personas NO ATP con fines de mercado, tanto hombres como mujeres se concentran principalmente en las explotaciones de <strong>bovinos especializadas en orientación cría y carne</strong>, que representan el <strong>44% de los hombres y el 45% de las mujeres</strong>.</p>
-                  <p>A bastante distancia de la cría y carne vacuna, destacan entre las mujeres las explotaciones de <strong>hortalizas en invernadero (8,2%)</strong>, las de <strong>ovinos (7,8%)</strong> y la <strong>viticultura (5,2%)</strong>. Entre los hombres, tras el vacuno de carne destacan igualmente las explotaciones ovinas (7,0%) y la huerta en invernadero (5,9%).</p>
-                  <p>En el resto de subsectores, el peso es más reducido, sin superar el 6% ni entre las mujeres ni entre los hombres.</p>
-                  <div class="pill-summary-box summary-amber">
-                    <strong>Conclusión:</strong> El vacuno de carne vertebra la actividad de casi la mitad de los titulares en ambos géneros, con una estructura proporcional prácticamente idéntica entre hombres y mujeres.
+                  <p data-i18n="t031">Entre las personas NO ATP con fines de mercado (≥0,5 UTAs), tanto hombres como mujeres se concentran principalmente en las explotaciones de <strong>bovinos especializadas en orientación cría y carne</strong>, que representan el <strong>63,4% de los hombres y el 66,8% de las mujeres</strong>.</p>
+                  <p data-i18n="t032">A bastante distancia de la cría y carne vacuna, destacan entre las mujeres las explotaciones de <strong>hortalizas en invernadero (8,2%)</strong>, las de <strong>ovinos (7,8%)</strong> y la <strong>viticultura (5,2%)</strong>. Entre los hombres, tras el vacuno de carne destacan igualmente las explotaciones ovinas (7,0%) y la huerta en invernadero (5,9%).</p>
+                  <p data-i18n="t033">En el resto de subsectores, el peso es más reducido, sin superar el 5% ni entre las mujeres ni entre los hombres.</p>
+                  <div class="pill-summary-box summary-amber" data-i18n="t034">
+                    <strong>Conclusión:</strong> El vacuno de carne reúne a cerca de dos tercios de los titulares en ambos géneros, con una distribución muy parecida entre hombres y mujeres.
                   </div>
                 </div>
               </div>
 
-              <!-- Píldora 2: Claves para la Infografía y Segundas Actividades -->
+              <!-- Píldora 2: Datos clave y segundas actividades -->
               <div class="insight-pill-card pill-amber" style="border-top: 3px solid #D97706;">
                 <div class="pill-header">
-                  <span class="pill-tag tag-amber">Claves para la Infografía</span>
+                  <span class="pill-tag tag-amber" data-i18n="t035">Datos Clave</span>
                 </div>
                 <div class="pill-body">
                   <div class="paridad-list">
                     <div class="paridad-item paridad-amber">
-                      <span class="paridad-badge badge-amber">Dato Principal</span>
-                      <div>El <strong>66,8% de las mujeres</strong> (155 titulares) y el <strong>63,4% de los hombres</strong> NO ATP (≥0,5 UTAs) se concentran en <strong>bovinos de cría y carne</strong>.</div>
+                      <span class="paridad-badge badge-amber" data-i18n="t036">Dato Principal</span>
+                      <div data-i18n="t037">El <strong>66,8% de las mujeres</strong> (155 titulares) y el <strong>63,4% de los hombres</strong> NO ATP (≥0,5 UTAs) se concentran en <strong>bovinos de cría y carne</strong>.</div>
                     </div>
                     <div class="paridad-item paridad-amber">
-                      <span class="paridad-badge badge-amber">Segundo Dato</span>
-                      <div><strong>Huerta en invernadero (8,2%)</strong> y <strong>ovinos (7,8%)</strong> son las siguientes actividades con mayor presencia femenina.</div>
+                      <span class="paridad-badge badge-amber" data-i18n="t038">Segundo Dato</span>
+                      <div data-i18n="t039"><strong>Huerta en invernadero (8,2%)</strong> y <strong>ovinos (7,8%)</strong> son las siguientes actividades con mayor presencia femenina.</div>
                     </div>
                     <div class="paridad-item paridad-amber">
-                      <span class="paridad-badge badge-amber">Viticultura y Huerta</span>
-                      <div>La <strong>viticultura alcanza el 5,2%</strong> (12 mujeres), consolidando una diversificación orientada al valor comercial añadido.</div>
+                      <span class="paridad-badge badge-amber" data-i18n="t040">Viticultura</span>
+                      <div data-i18n="t041">La <strong>viticultura alcanza el 5,2%</strong> (12 mujeres), consolidando una diversificación orientada al valor comercial añadido.</div>
                     </div>
                   </div>
 
-                  <div class="pill-summary-box summary-amber">
-                    <strong>Contraste con el segmento ATP:</strong> En el modelo No ATP comercial, la ganadería ovina extensiva y la huerta al aire libre reemplazan la fuerte presencia que en ATP tienen el vacuno de leche (13,2%) y los invernaderos tecnificados (8,9%).
+                  <div class="pill-summary-box summary-amber" data-i18n="t042">
+                    <strong>Contraste con el segmento ATP:</strong> Entre las mujeres No ATP apenas hay vacuno de leche (0,9%), que en ATP alcanza el 13,2%. La huerta en invernadero, en cambio, tiene un peso parecido en ambos grupos (8,2% y 9,0%).
                   </div>
                 </div>
               </div>
@@ -1551,9 +1554,7 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
           <span id="txt-sec1-insight-title">Conclusión Analítica: Diferenciación Productiva</span>
         </div>
-        <p class="insight-text" id="txt-sec1-insight-text">
-          Aunque el <strong>bovino de carne</strong> es el pilar en ambos grupos (~44%), el perfil ATP profesional muestra una presencia decisiva en <strong>bovinos de leche (13,2% vs 1,0%)</strong> y en <strong>invernadero hortícola (8,9% vs 6,0%)</strong>, actividades con altos requerimientos de capital, tecnología y dedicación plena. En contraste, el colectivo No ATP exhibe una fuerte concentración en <strong>ovino extensivo (12,2%)</strong> y huerta al aire libre no mecanizada (7,8%).
-        </p>
+        <p class="insight-text" id="txt-sec1-insight-text">El <strong>bovino de carne</strong> es la principal actividad en ambos grupos, pero pesa mucho más entre las mujeres No ATP (<strong>66,8% frente a 43,7%</strong>). El perfil ATP está más diversificado y destaca en <strong>bovino de leche (13,2% frente a 0,9%)</strong>, una actividad con altos requerimientos de capital, tecnología y dedicación plena. La <strong>huerta en invernadero</strong> tiene un peso parecido en ambos grupos (9,0% y 8,2%), y el <strong>ovino</strong> pesa más en No ATP (7,8% frente a 4,7%).</p>
       </div>
     </section>
 
@@ -1570,9 +1571,7 @@
             </svg>
             <span id="txt-sec2-title">Dimensión y Superficie de las Explotaciones</span>
           </h2>
-          <p class="section-desc" id="txt-sec2-desc">
-            Distribución del <strong>% del total de mujeres por estratos de superficie</strong> (0,5-5 ha, 5-20 ha, 20-50 ha, >50 ha).
-          </p>
+          <p class="section-desc" id="txt-sec2-desc">Distribución del <strong>% del total de mujeres por estratos de superficie</strong> (menos de 5 ha, 5-20 ha, 20-50 ha y más de 50 ha).</p>
         </div>
         <div class="section-badge-group">
           <span class="badge badge-atp" id="badge-atp-pill-2">ATP: 190 Mujeres</span>
@@ -1589,7 +1588,7 @@
               <span class="badge badge-atp">ATP</span>
               <span id="txt-sec2-chart-atp-title">Estratos de Superficie en ATP (Hombres vs Mujeres)</span>
             </div>
-            <span class="card-subtext">Base: 190 M · 339 H</span>
+            <span class="card-subtext" data-i18n="t001">Base: 190 M · 339 H</span>
           </div>
           <div class="chart-box">
             <canvas id="chartSuperficieATP"></canvas>
@@ -1600,10 +1599,10 @@
         <div class="card card-noatp col-noatp">
           <div class="card-header">
             <div class="card-title">
-              <span class="badge badge-noatp">NO ATP</span>
+              <span class="badge badge-noatp" data-i18n="tNo">NO ATP</span>
               <span id="txt-sec2-chart-noatp-title">Estratos en NO ATP ≥0,5 UTAs (Hombres vs Mujeres)</span>
             </div>
-            <span class="card-subtext">Base: 232 M · 459 H</span>
+            <span class="card-subtext" data-i18n="t002">Base: 232 M · 459 H</span>
           </div>
           <div class="chart-box">
             <canvas id="chartSuperficieNoATP"></canvas>
@@ -1625,20 +1624,20 @@
           <!-- Micro KPIs ATP Superficie -->
           <div class="micro-kpi-grid">
             <div class="micro-kpi-box kpi-emerald" style="border: 2px solid #059669;">
-              <span class="micro-kpi-val">59,5%</span>
-              <span class="micro-kpi-lbl">Menos de 20 ha · Mayoría Femenina (113 m.)</span>
+              <span class="micro-kpi-val" data-i18n="t140">59,5%</span>
+              <span class="micro-kpi-lbl" data-i18n="t043">Menos de 20 ha (113 m.) vs 50,7% H</span>
             </div>
             <div class="micro-kpi-box kpi-emerald">
-              <span class="micro-kpi-val">32,1%</span>
-              <span class="micro-kpi-lbl">Muy Pequeña (0,5–5 ha · 61 m.)</span>
+              <span class="micro-kpi-val" data-i18n="t141">32,1%</span>
+              <span class="micro-kpi-lbl" data-i18n="t044">Muy Pequeña (menos de 5 ha · 61 m.)</span>
             </div>
             <div class="micro-kpi-box kpi-purple" style="border: 2px solid #7C3AED;">
-              <span class="micro-kpi-val">27,4%</span>
-              <span class="micro-kpi-lbl">Pequeña (5–20 ha · 52 m.) vs 16,5% H</span>
+              <span class="micro-kpi-val" data-i18n="t142">27,4%</span>
+              <span class="micro-kpi-lbl" data-i18n="t045">Pequeña (5–20 ha · 52 m.) vs 17,4% H</span>
             </div>
             <div class="micro-kpi-box kpi-emerald">
-              <span class="micro-kpi-val">14,2%</span>
-              <span class="micro-kpi-lbl">Grande (> 50 ha · 27 m.) vs 24,2% H</span>
+              <span class="micro-kpi-val" data-i18n="t143">14,2%</span>
+              <span class="micro-kpi-lbl" data-i18n="t046">Grande (> 50 ha · 27 m.) vs 24,2% H</span>
             </div>
           </div>
 
@@ -1648,7 +1647,7 @@
             <div class="atp-subsector-data">
               <div class="subsector-side-title">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
-                Estratos de Superficie (ATP)
+                <span data-i18n="t047">Estratos de Superficie (ATP)</span>
               </div>
               <div class="segment-list" id="list-superficie-atp"></div>
             </div>
@@ -1657,24 +1656,24 @@
             <div class="atp-subsector-narrative" id="txt-sec2-atp-text">
               <div class="insight-pill-card pill-emerald">
                 <div class="pill-header">
-                  <span class="pill-tag tag-emerald">Estructura Dimensional</span>
-                  <h4 class="pill-title">Distribución según Escala y Diferencias de Género</h4>
+                  <span class="pill-tag tag-emerald" data-i18n="t048">Estructura Dimensional</span>
+                  <h4 class="pill-title" data-i18n="t049">Distribución según Escala y Diferencias de Género</h4>
                 </div>
                 <div class="pill-body">
-                  <p>La distribución de las explotaciones según su superficie muestra diferencias entre mujeres y hombres ATP. En el caso de las mujeres, más de la mitad (<strong>59%</strong>) gestiona explotaciones de menos de 20 hectáreas: un <strong>32%</strong> corresponde a explotaciones de entre 0,5 y 5 hectáreas y un <strong>27%</strong> a explotaciones de entre 5 y 20 hectáreas.</p>
-                  <p>Entre los hombres ATP, el 50% se concentra también en explotaciones de menos de 20 hectáreas, aunque con una distribución diferente: el <strong>33%</strong> gestiona de 0,5 a 5 hectáreas y el <strong>17%</strong> explotaciones de 5 a 20 hectáreas.</p>
+                  <p data-i18n="t050">La distribución de las explotaciones según su superficie muestra diferencias entre mujeres y hombres ATP. En el caso de las mujeres, más de la mitad (<strong>59%</strong>) gestiona explotaciones de menos de 20 hectáreas: un <strong>32%</strong> corresponde a explotaciones de menos de 5 hectáreas y un <strong>27%</strong> a explotaciones de entre 5 y 20 hectáreas.</p>
+                  <p data-i18n="t051">Entre los hombres ATP, el 51% se concentra también en explotaciones de menos de 20 hectáreas, aunque con una distribución diferente: el <strong>33%</strong> gestiona menos de 5 hectáreas y el <strong>17%</strong> explotaciones de 5 a 20 hectáreas.</p>
                 </div>
               </div>
 
               <div class="insight-pill-card pill-emerald" style="border-top: 3px solid #047857;">
                 <div class="pill-header">
-                  <span class="pill-tag tag-emerald">Brecha en Grandes Fincas</span>
-                  <h4 class="pill-title">Concentración en Fincas Superiores a 20 Hectáreas</h4>
+                  <span class="pill-tag tag-emerald" data-i18n="t052">Brecha en Grandes Fincas</span>
+                  <h4 class="pill-title" data-i18n="t053">Concentración en Fincas Superiores a 20 Hectáreas</h4>
                 </div>
                 <div class="pill-body">
-                  <p>A partir de las 20 hectáreas, el peso relativo de las explotaciones es mayor entre los hombres: representan el <strong>50% de sus explotaciones, frente al 41% entre las mujeres</strong>.</p>
-                  <p>La diferencia es especialmente significativa en las explotaciones de <strong>más de 50 hectáreas</strong>, que suponen el <strong>24% entre los hombres y el 14% entre las mujeres</strong>.</p>
-                  <div class="pill-summary-box summary-emerald">
+                  <p data-i18n="t054">A partir de las 20 hectáreas, el peso relativo de las explotaciones es mayor entre los hombres: representan el <strong>49% de sus explotaciones, frente al 41% entre las mujeres</strong>.</p>
+                  <p data-i18n="t055">La diferencia es especialmente significativa en las explotaciones de <strong>más de 50 hectáreas</strong>, que suponen el <strong>24% entre los hombres y el 14% entre las mujeres</strong>.</p>
+                  <div class="pill-summary-box summary-emerald" data-i18n="t056">
                     <strong>Conclusión:</strong> Las mujeres ATP presentan una mayor concentración relativa en explotaciones de menos de 20 hectáreas, mientras que entre los hombres tiene mayor peso la gestión de fincas de gran escala (>50 ha).
                   </div>
                 </div>
@@ -1687,29 +1686,29 @@
         <div class="card card-noatp col-noatp">
           <div class="card-header">
             <div class="card-title">
-              <span class="badge badge-noatp">NO ATP</span>
-              <span id="txt-sec2-noatp-card-title">Superficie en Explotaciones Comerciales</span>
+              <span class="badge badge-noatp" data-i18n="tNo">NO ATP</span>
+              <span id="txt-sec2-noatp-card-title">Superficie en Explotaciones No ATP</span>
             </div>
-            <span class="card-subtext" id="txt-sec2-noatp-base">Base: 1.004 Mujeres No ATP</span>
+            <span class="card-subtext" id="txt-sec2-noatp-base">Base: 232 Mujeres No ATP (≥0,5 UTAs)</span>
           </div>
 
           <!-- Micro KPIs NO ATP Superficie -->
           <div class="micro-kpi-grid">
             <div class="micro-kpi-box kpi-amber">
-              <span class="micro-kpi-val">74,6%</span>
-              <span class="micro-kpi-lbl">Minifundio (&lt; 5 ha - 749 m.)</span>
+              <span class="micro-kpi-val" data-i18n="t144">41,4%</span>
+              <span class="micro-kpi-lbl" data-i18n="t057">Muy Pequeña (menos de 5 ha · 96 m.) vs 29,2% H</span>
             </div>
             <div class="micro-kpi-box kpi-amber">
-              <span class="micro-kpi-val">19,8%</span>
-              <span class="micro-kpi-lbl">Pequeña (5 - 20 ha - 199 m.)</span>
+              <span class="micro-kpi-val" data-i18n="t145">36,6%</span>
+              <span class="micro-kpi-lbl" data-i18n="t058">Pequeña (5–20 ha · 85 m.) vs 41,6% H</span>
             </div>
             <div class="micro-kpi-box kpi-amber">
-              <span class="micro-kpi-val">5,0%</span>
-              <span class="micro-kpi-lbl">Mediana (20 - 50 ha - 50 m.)</span>
+              <span class="micro-kpi-val" data-i18n="t146">19,4%</span>
+              <span class="micro-kpi-lbl" data-i18n="t059">Mediana (20–50 ha · 45 m.) vs 23,1% H</span>
             </div>
             <div class="micro-kpi-box kpi-amber">
-              <span class="micro-kpi-val">0,6%</span>
-              <span class="micro-kpi-lbl">Grande (> 50 ha - solo 6 m.)</span>
+              <span class="micro-kpi-val" data-i18n="t147">2,6%</span>
+              <span class="micro-kpi-lbl" data-i18n="t060">Grande (> 50 ha · 6 m.) vs 6,1% H</span>
             </div>
           </div>
 
@@ -1719,7 +1718,7 @@
             <div class="atp-subsector-data">
               <div class="subsector-side-title">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
-                Estratos de Superficie (NO ATP)
+                <span data-i18n="t061">Estratos de Superficie (NO ATP)</span>
               </div>
               <div class="segment-list" id="list-superficie-noatp"></div>
             </div>
@@ -1728,15 +1727,15 @@
             <div class="atp-subsector-narrative" id="txt-sec2-noatp-text">
               <div class="insight-pill-card pill-amber">
                 <div class="pill-header">
-                  <span class="pill-tag tag-amber">Patrón de Minifundio</span>
-                  <h4 class="pill-title">Predominio de Pequeñas Dimensiones en Ambos Géneros</h4>
+                  <span class="pill-tag tag-amber" data-i18n="t062">Estructura Dimensional</span>
+                  <h4 class="pill-title" data-i18n="t063">Explotaciones Pequeñas, Más Aún entre las Mujeres</h4>
                 </div>
                 <div class="pill-body">
-                  <p>La distribución por superficie es muy similar entre hombres y mujeres NO ATP. En ambos casos predominan claramente las explotaciones muy pequeñas, de <strong>0,5 a 5 hectáreas, que representan el 69% de los hombres y el 75% de las mujeres</strong>.</p>
-                  <p>A medida que aumenta la superficie, el peso disminuye rápidamente en ambos géneros: las fincas de 5 a 20 ha suponen el <strong>23% de los hombres y el 20% de las mujeres</strong>, mientras que las de 20 a 50 ha apenas alcanzan el <strong>6% y 5%</strong>, respectivamente.</p>
-                  <p>Las explotaciones de más de 50 ha tienen un peso extraordinariamente reducido: <strong>2% entre los hombres y solo un 1% entre las mujeres</strong>.</p>
-                  <div class="pill-summary-box summary-amber">
-                    <strong>Conclusión:</strong> En el modelo NO ATP comercial, 3 de cada 4 mujeres no alcanzan las 5 hectáreas, reflejando una fragmentación territorial estructural que limita la mecanización y el aprovechamiento de pastos forrajeros.
+                  <p data-i18n="t064">La mayoría de las explotaciones NO ATP tiene menos de 20 hectáreas, pero las de las mujeres son más pequeñas: el <strong>41% de las mujeres gestiona menos de 5 hectáreas, frente al 29% de los hombres</strong>.</p>
+                  <p data-i18n="t065">Las fincas de 5 a 20 ha suponen el <strong>42% entre los hombres y el 37% entre las mujeres</strong>, y las de 20 a 50 ha, el <strong>23% y el 19%</strong>, respectivamente.</p>
+                  <p data-i18n="t066">Las explotaciones de más de 50 ha son minoritarias: <strong>6% entre los hombres y 3% entre las mujeres</strong>.</p>
+                  <div class="pill-summary-box summary-amber" data-i18n="t067">
+                    <strong>Conclusión:</strong> 2 de cada 5 mujeres NO ATP no alcanzan las 5 hectáreas, y casi 8 de cada 10 (78%) tienen menos de 20 hectáreas.
                   </div>
                 </div>
               </div>
@@ -1755,11 +1754,9 @@
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <path d="M12 2a10 10 0 0 0-10 10c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/>
             </svg>
-            <span id="txt-sec3-title">Sostenibilidad y Producción Ecológica Oficial (ATP)</span>
+            <span id="txt-sec3-title">Sostenibilidad y Producción Ecológica (ATP)</span>
           </h2>
-          <p class="section-desc" id="txt-sec3-desc">
-            Análisis de la <strong>producción ecológica en las mujeres profesionales ATP</strong>. Las mujeres No ATP se excluyen del cómputo ecológico según las directrices forales.
-          </p>
+          <p class="section-desc" id="txt-sec3-desc">Análisis de la <strong>producción ecológica en las mujeres profesionales ATP</strong>. Las mujeres No ATP se excluyen del cómputo ecológico según las directrices forales.</p>
         </div>
         <div class="section-badge-group">
           <span class="badge badge-atp" id="badge-atp-pill-3">ATP: 190 Mujeres</span>
@@ -1769,20 +1766,20 @@
       <!-- Micro-KPIs Resumen Ecológico ATP -->
       <div class="micro-kpi-grid">
         <div class="micro-kpi-box">
-          <span class="micro-kpi-val atp-text">11,58%</span>
-          <span class="micro-kpi-lbl">Tasa Eco Mujeres ATP · 22 de 190</span>
+          <span class="micro-kpi-val atp-text" data-i18n="t148">11,6%</span>
+          <span class="micro-kpi-lbl" data-i18n="t068">Tasa Eco Mujeres ATP · 22 de 190</span>
         </div>
         <div class="micro-kpi-box">
-          <span class="micro-kpi-val atp-text">12% vs 9%</span>
-          <span class="micro-kpi-lbl">Mayor Vocación Eco · Mujeres vs Hombres</span>
+          <span class="micro-kpi-val atp-text" data-i18n="t149">12% vs 9%</span>
+          <span class="micro-kpi-lbl" data-i18n="t069">Producen en ecológico · Mujeres vs Hombres</span>
         </div>
         <div class="micro-kpi-box">
-          <span class="micro-kpi-val atp-text">40,7%</span>
-          <span class="micro-kpi-lbl">Cuota Femenina · 22 de 54 eco Bizkaia</span>
+          <span class="micro-kpi-val atp-text" data-i18n="t150">40,7%</span>
+          <span class="micro-kpi-lbl" data-i18n="t070">Cuota Femenina · 22 de 54 eco ATP</span>
         </div>
         <div class="micro-kpi-box">
-          <span class="micro-kpi-val atp-text">54 Proyectos</span>
-          <span class="micro-kpi-lbl">Total Ecológico ATP · 22 m. y 32 h.</span>
+          <span class="micro-kpi-val atp-text" data-i18n="t151">54 Proyectos</span>
+          <span class="micro-kpi-lbl" data-i18n="t071">Total Ecológico ATP · 22 m. y 32 h.</span>
         </div>
       </div>
 
@@ -1791,50 +1788,46 @@
         <div class="card-header">
           <div class="card-title">
             <span class="badge badge-atp">ATP</span>
-            <span id="txt-sec3-atp-card-title">Certificaciones y Grado de Conversión Ecológica</span>
+            <span id="txt-sec3-atp-card-title">Producción Ecológica en ATP</span>
           </div>
           <span class="card-subtext" id="txt-sec3-atp-base">Base: 190 Mujeres ATP (22 en producción ecológica)</span>
         </div>
 
-        <div class="atp-subsector-split" style="grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));">
+        <div class="atp-subsector-split" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));">
           <!-- Columna Izquierda: Datos y Barras -->
           <div class="atp-subsector-data">
             <div class="metric-hero">
-              <span class="metric-val atp-text">11,58%</span>
+              <span class="metric-val atp-text" data-i18n="t152">11,6%</span>
               <span class="metric-unit" id="txt-sec3-atp-unit">con actividad ecológica (22 mujeres)</span>
             </div>
-            <p style="font-size: 13.5px; color: var(--slate-600); margin-bottom: 16px; line-height: 1.5;" id="txt-sec3-atp-text">
-              Un total de <strong>22 mujeres profesionales ATP (11,58%)</strong> gestionan explotaciones con certificación ecológica oficial en Bizkaia, frente a <strong>32 hombres (9,44%)</strong>.
-            </p>
+            <p style="font-size: 13.5px; color: var(--slate-600); margin-bottom: 16px; line-height: 1.5;" id="txt-sec3-atp-text"><strong>22 mujeres profesionales ATP (11,6%)</strong> producen en ecológico en Bizkaia, frente a <strong>32 hombres (9,4%)</strong>.</p>
 
             <div class="segment-list" id="list-ecologico-atp"></div>
 
-            <div class="pill-summary-box summary-emerald" style="margin-top: 18px;" id="txt-sec3-atp-note">
-              <strong>Liderazgo femenino en el sector eco ATP:</strong> Las mujeres representan el <strong>40,7% de todas las explotaciones ecológicas profesionales</strong> (54 en total: 32 hombres y 22 mujeres).
-            </div>
+            <div class="pill-summary-box summary-emerald" style="margin-top: 18px;" id="txt-sec3-atp-note"><strong>Liderazgo femenino en el sector eco ATP:</strong> Las mujeres representan el <strong>40,7% de todas las explotaciones ecológicas profesionales</strong> (54 en total: 32 hombres y 22 mujeres).</div>
           </div>
 
           <!-- Columna Derecha: Análisis Oficial Celda N39 -->
           <div class="atp-subsector-narrative">
             <div class="insight-pill-card pill-emerald">
               <div class="pill-header">
-                <span class="pill-tag tag-emerald">1. Vocación Productiva por Género</span>
-                <h4 class="pill-title">Mayor Tasa de Conversión Ecológica en Mujeres</h4>
+                <span class="pill-tag tag-emerald" data-i18n="t072">1. Vocación Productiva por Género</span>
+                <h4 class="pill-title" data-i18n="t073">Mayor Tasa de Producción Ecológica en Mujeres</h4>
               </div>
               <div class="pill-body">
-                <p>El <strong>12% de las mujeres ATP produce en ecológico</strong>, frente al <strong>9% de los hombres</strong>.</p>
-                <p>Este dato refleja una orientación prioritaria hacia modelos de alto valor añadido, respeto medioambiental y circuitos cortos de comercialización dentro del perfil profesional femenino.</p>
+                <p data-i18n="t074">El <strong>12% de las mujeres ATP produce en ecológico</strong>, frente al <strong>9% de los hombres</strong>.</p>
+                <p data-i18n="t075">Este dato refleja una orientación prioritaria hacia modelos de alto valor añadido, respeto medioambiental y circuitos cortos de comercialización dentro del perfil profesional femenino.</p>
               </div>
             </div>
 
             <div class="insight-pill-card pill-emerald" style="border-top: 3px solid #059669;">
               <div class="pill-header">
-                <span class="pill-tag tag-emerald">2. Representatividad Sectorial · Modelo Producción Ecológica</span>
-                <h4 class="pill-title">Cuota Femenina en la Producción Ecológica</h4>
+                <span class="pill-tag tag-emerald" data-i18n="t076">2. Representatividad Sectorial</span>
+                <h4 class="pill-title" data-i18n="t077">Cuota Femenina en la Producción Ecológica</h4>
               </div>
               <div class="pill-body">
-                <p>Las mujeres representan el <strong>40,7% de todas las explotaciones ecológicas profesionales</strong> (54 en total: 32 hombres y 22 mujeres).</p>
-                <p>Esta destacada participación posiciona a las titulares profesionales de Bizkaia a la vanguardia de la sostenibilidad y de las prácticas agroecológicas certificadas.</p>
+                <p data-i18n="t078">Las mujeres representan el <strong>40,7% de todas las explotaciones ecológicas profesionales</strong> (54 en total: 32 hombres y 22 mujeres).</p>
+                <p data-i18n="t079">Esta destacada participación sitúa a las titulares profesionales de Bizkaia a la vanguardia de la sostenibilidad y de las prácticas agroecológicas.</p>
               </div>
             </div>
           </div>
@@ -1855,9 +1848,7 @@
             </svg>
             <span id="txt-sec4-title">Distribución Territorial por ADRs</span>
           </h2>
-          <p class="section-desc" id="txt-sec4-desc">
-            Análisis del <strong>% del total de mujeres por comarca</strong> en las 6 ADRs de Bizkaia. Revela una divergencia geográfica radical en la localización del talento profesional frente a las explotaciones comerciales no ATP.
-          </p>
+          <p class="section-desc" id="txt-sec4-desc">Análisis del <strong>% del total de mujeres por comarca</strong> en las 6 ADRs de Bizkaia, con diferencias claras entre las mujeres ATP y las No ATP.</p>
         </div>
         <div class="section-badge-group">
           <span class="badge badge-atp" id="badge-atp-pill-4">ATP: 190 Mujeres</span>
@@ -1868,20 +1859,20 @@
       <!-- Micro-KPIs Resumen Territorial -->
       <div class="micro-kpi-grid">
         <div class="micro-kpi-box kpi-emerald">
-          <span class="micro-kpi-val atp-text">41,1%</span>
-          <span class="micro-kpi-lbl">Enkarterrialde ATP · Mayor concentración femenina (78 titulares - 41,1%)</span>
+          <span class="micro-kpi-val atp-text" data-i18n="t153">41,1%</span>
+          <span class="micro-kpi-lbl" data-i18n="t080">Enkarterrialde ATP · Mayor concentración femenina (78 titulares)</span>
         </div>
         <div class="micro-kpi-box kpi-amber">
-          <span class="micro-kpi-val noatp-text">25,4%</span>
-          <span class="micro-kpi-lbl">Jata Ondo NO ATP · Principal comarca No ATP (59 titulares - 25,4%)</span>
+          <span class="micro-kpi-val noatp-text" data-i18n="t154">25,4%</span>
+          <span class="micro-kpi-lbl" data-i18n="t081">Jata Ondo NO ATP · Principal comarca de las mujeres No ATP (59 titulares)</span>
         </div>
         <div class="micro-kpi-box kpi-emerald">
-          <span class="micro-kpi-val atp-text">44,2%</span>
-          <span class="micro-kpi-lbl">Urremendi · Máxima tasa de paridad ATP (19 m. y 24 h.)</span>
+          <span class="micro-kpi-val atp-text" data-i18n="t155">44,2%</span>
+          <span class="micro-kpi-lbl" data-i18n="t082">Urremendi · Mayor proporción de mujeres ATP (19 m. y 24 h.)</span>
         </div>
         <div class="micro-kpi-box kpi-emerald">
-          <span class="micro-kpi-val atp-text">42,2%</span>
-          <span class="micro-kpi-lbl">Enkarterrialde · Alta cuota de paridad ATP (78 m. y 107 h.)</span>
+          <span class="micro-kpi-val atp-text" data-i18n="t156">42,2%</span>
+          <span class="micro-kpi-lbl" data-i18n="t083">Enkarterrialde · Segunda mayor proporción de mujeres ATP (78 m. y 107 h.)</span>
         </div>
       </div>
 
@@ -1894,7 +1885,7 @@
               <span class="badge badge-atp">ATP</span>
               <span id="txt-sec4-chart-atp-title">Distribución Territorial en ATP (Hombres vs Mujeres)</span>
             </div>
-            <span class="card-subtext">Base: 190 M · 339 H</span>
+            <span class="card-subtext" data-i18n="t001">Base: 190 M · 339 H</span>
           </div>
           <div class="chart-box">
             <canvas id="chartComarcasATP"></canvas>
@@ -1905,10 +1896,10 @@
         <div class="card card-noatp col-noatp">
           <div class="card-header">
             <div class="card-title">
-              <span class="badge badge-noatp">NO ATP</span>
+              <span class="badge badge-noatp" data-i18n="tNo">NO ATP</span>
               <span id="txt-sec4-chart-noatp-title">Distribución Territorial en NO ATP ≥0,5 UTAs (Hombres vs Mujeres)</span>
             </div>
-            <span class="card-subtext">Base: 232 M · 459 H</span>
+            <span class="card-subtext" data-i18n="t002">Base: 232 M · 459 H</span>
           </div>
           <div class="chart-box">
             <canvas id="chartComarcasNoATP"></canvas>
@@ -1926,24 +1917,24 @@
           <div class="card-header">
             <div class="card-title">
               <span class="badge badge-atp">ATP</span>
-              <span>Distribución y Composición Territorial</span>
+              <span data-i18n="t084">Distribución y Composición Territorial</span>
             </div>
-            <span class="card-subtext">Base: 190 Mujeres ATP</span>
+            <span class="card-subtext" data-i18n="t085">Base: 190 Mujeres ATP</span>
           </div>
 
           <div class="atp-subsector-narrative" style="display: flex; flex-direction: column; gap: 14px; margin-top: 10px;">
             <!-- Celda K46 -->
             <div class="insight-pill-card pill-emerald">
               <div class="pill-header">
-                <span class="pill-tag tag-emerald">Distribución Territorial</span>
-                <h4 class="pill-title">Concentración en Enkarterrialde y Contraste con Jata Ondo</h4>
+                <span class="pill-tag tag-emerald" data-i18n="t088">Distribución Territorial</span>
+                <h4 class="pill-title" data-i18n="t089">Concentración en Enkarterrialde y Contraste con Jata Ondo</h4>
               </div>
               <div class="pill-body">
-                <p>La distribución territorial muestra diferencias entre mujeres y hombres ATP. <strong>Enkarterrialde concentra la mayor proporción de mujeres ATP, con un 41%</strong>, frente al 32% de los hombres. También se observa una mayor presencia relativa de mujeres en <strong>Urremendi</strong>, donde se concentra el 11% de las mujeres frente al 8% de los hombres.</p>
-                <p>En <strong>Jata Ondo</strong>, en cambio, el peso relativo de los hombres es mayor: representa el 26% del total de hombres ATP, frente al 16% de las mujeres. En Urkiola también se observa una diferencia a favor de los hombres (12% frente a 10%). En Gorbeialde y Lea-Artibai, la distribución es idéntica entre ambos géneros: 15% y 7%, respectivamente.</p>
-                <p>En conjunto, las mujeres ATP presentan una mayor concentración territorial en Enkarterrialde y Urremendi, mientras que los hombres tienen un peso relativo mayor en Jata Ondo y Urkiola.</p>
-                <div class="pill-summary-box summary-emerald">
-                  <strong>Para la infografía:</strong> El <strong>41% de las mujeres ATP se concentra en Enkarterrialde</strong>, frente al 32% de los hombres. Y como contraste: <strong>Jata Ondo concentra el 26% de los hombres ATP</strong>, frente al 16% de las mujeres.
+                <p data-i18n="t090">La distribución territorial muestra diferencias entre mujeres y hombres ATP. <strong>Enkarterrialde concentra la mayor proporción de mujeres ATP, con un 41%</strong>, frente al 32% de los hombres. También se observa una mayor presencia relativa de mujeres en <strong>Urremendi</strong>, donde se concentra el 10% de las mujeres frente al 7% de los hombres.</p>
+                <p data-i18n="t091">En <strong>Jata Ondo</strong>, en cambio, el peso relativo de los hombres es mayor: representa el 26% del total de hombres ATP, frente al 16% de las mujeres. En Urkiola también se observa una diferencia a favor de los hombres (15% frente a 12%). En Gorbeialde y Lea-Artibai, la distribución es casi idéntica entre ambos géneros: en torno al 13-14% y al 7%, respectivamente.</p>
+                <p data-i18n="t092">En conjunto, las mujeres ATP presentan una mayor concentración territorial en Enkarterrialde y Urremendi, mientras que los hombres tienen un peso relativo mayor en Jata Ondo y Urkiola.</p>
+                <div class="pill-summary-box summary-emerald" data-i18n="t093">
+                  <strong>Dato destacado:</strong> El <strong>41% de las mujeres ATP se concentra en Enkarterrialde</strong>, frente al 32% de los hombres. Y como contraste: <strong>Jata Ondo concentra el 26% de los hombres ATP</strong>, frente al 16% de las mujeres.
                 </div>
               </div>
             </div>
@@ -1951,15 +1942,15 @@
             <!-- Celda S44 -->
             <div class="insight-pill-card pill-emerald" style="border-top: 3px solid #059669;">
               <div class="pill-header">
-                <span class="pill-tag tag-emerald">Composición por Género</span>
-                <h4 class="pill-title">Variación de la Representatividad Femenina por Comarca</h4>
+                <span class="pill-tag tag-emerald" data-i18n="t095">Composición por Género</span>
+                <h4 class="pill-title" data-i18n="t096">Variación de la Representatividad Femenina por Comarca</h4>
               </div>
               <div class="pill-body">
-                <p>La composición por género muestra que los hombres son mayoría en todas las comarcas, aunque el peso relativo de mujeres y hombres presenta diferencias territoriales.</p>
-                <p><strong>Urremendi y Enkarterrialde son las comarcas con mayor presencia relativa de mujeres, con un 43% y un 42%</strong>, respectivamente. En Gorbeialde, las mujeres representan el 36%, mientras que en Lea-Artibai alcanzan el 34%.</p>
-                <p>Por debajo de la media del conjunto (36% de mujeres), se encuentran <strong>Urkiola (31%) y Jata Ondo (26%)</strong>. Esta última presenta la mayor diferencia entre hombres y mujeres: 74% de hombres frente a 26% de mujeres.</p>
-                <div class="pill-summary-box summary-emerald">
-                  <strong>Para la infografía:</strong> Las mujeres representan el <strong>43% de las personas ATP en Urremendi y el 42% en Enkarterrialde</strong>. En fuerte contraste, en <strong>Jata Ondo las mujeres representan el 26%</strong> de las personas ATP, frente al 74% de hombres.
+                <p data-i18n="t097">La composición por género muestra que los hombres son mayoría en todas las comarcas, aunque el peso relativo de mujeres y hombres presenta diferencias territoriales.</p>
+                <p data-i18n="t098"><strong>Urremendi y Enkarterrialde son las comarcas con mayor presencia relativa de mujeres, con un 44% y un 42%</strong>, respectivamente. En Gorbeialde, las mujeres representan el 37%, mientras que en Lea-Artibai alcanzan el 35%.</p>
+                <p data-i18n="t099">Claramente por debajo de la media del conjunto (36% de mujeres) se encuentran <strong>Urkiola (30%) y Jata Ondo (26%)</strong>. Esta última presenta la mayor diferencia entre hombres y mujeres: 74% de hombres frente a 26% de mujeres.</p>
+                <div class="pill-summary-box summary-emerald" data-i18n="t100">
+                  <strong>Dato destacado:</strong> Las mujeres representan el <strong>44% de las personas ATP en Urremendi y el 42% en Enkarterrialde</strong>. En fuerte contraste, en <strong>Jata Ondo las mujeres representan el 26%</strong> de las personas ATP, frente al 74% de hombres.
                 </div>
               </div>
             </div>
@@ -1967,15 +1958,15 @@
             <!-- Celda AE29 -->
             <div class="insight-pill-card pill-emerald" style="border-top: 3px solid #047857;">
               <div class="pill-header">
-                <span class="pill-tag tag-emerald">Distribución Territorial por Edad</span>
-                <h4 class="pill-title">Liderazgo de Enkarterrialde en Madurez y Juventud</h4>
+                <span class="pill-tag tag-emerald" data-i18n="t087">Distribución Territorial por Edad</span>
+                <h4 class="pill-title" data-i18n="t101">Liderazgo de Enkarterrialde en Madurez y Juventud</h4>
               </div>
               <div class="pill-body">
-                <p>La distribución territorial de las mujeres varía según el tramo de edad. Entre las <strong>mujeres de 18 a 40 años, Enkarterrialde concentra el mayor porcentaje (36%)</strong>, seguida de Gorbeialde y Lea-Artibai, ambas con un 6%, mientras que el resto de comarcas presentan porcentajes intermedios.</p>
-                <p>En el grupo de <strong>41 a 65 años, Enkarterrialde vuelve a concentrar la mayor proporción de mujeres, con un 44%</strong>, muy por encima del resto de comarcas. Le siguen Gorbeialde (18%), Jata Ondo (14%) y, con porcentajes menores, Urkiola y Urremendi (9% cada una) y Lea-Artibai (7%).</p>
-                <p>Entre las <strong>mujeres mayores de 65 años, cambia parcialmente el patrón: Jata Ondo concentra el mayor porcentaje (37%)</strong>, seguida de Enkarterrialde (26%) y Urremendi (16%). Gorbeialde y Lea-Artibai representan un 11% cada una, mientras que en Urkiola no se registran mujeres en este tramo (0%).</p>
-                <div class="pill-summary-box summary-emerald">
-                  <strong>Dato destacado para la infografía:</strong> Enkarterrialde concentra el <strong>44% de las mujeres de 41–65 años y el 36% de las mujeres de 18–40 años</strong>. Y en mayores de 65 años, <strong>Jata Ondo concentra el 37%</strong>, frente al 26% de Enkarterrialde.
+                <p data-i18n="t102">La distribución territorial de las mujeres varía según el tramo de edad. Entre las <strong>mujeres de 18 a 40 años, Enkarterrialde concentra el mayor porcentaje (36%)</strong>, seguida de Urkiola (21%), Jata Ondo y Urremendi (15% cada una), Gorbeialde (9%) y Lea-Artibai (3%).</p>
+                <p data-i18n="t103">En el grupo de <strong>41 a 65 años, Enkarterrialde vuelve a concentrar la mayor proporción de mujeres, con un 44%</strong>, muy por encima del resto de comarcas. Le siguen Gorbeialde (15%), Jata Ondo (14%) y, con porcentajes menores, Urkiola (11%), Urremendi (9%) y Lea-Artibai (7%).</p>
+                <p data-i18n="t104">Entre las <strong>mujeres mayores de 65 años, cambia parcialmente el patrón: Jata Ondo concentra el mayor porcentaje (37%)</strong>, seguida de Enkarterrialde (26%) y Lea-Artibai (16%). Gorbeialde y Urremendi representan un 11% cada una, mientras que en Urkiola no se registran mujeres en este tramo (0%).</p>
+                <div class="pill-summary-box summary-emerald" data-i18n="t105">
+                  <strong>Dato destacado:</strong> Enkarterrialde concentra el <strong>44% de las mujeres de 41–65 años y el 36% de las mujeres de 18–40 años</strong>. Y en mayores de 65 años, <strong>Jata Ondo concentra el 37%</strong>, frente al 26% de Enkarterrialde.
                 </div>
               </div>
             </div>
@@ -1986,24 +1977,24 @@
         <div class="card card-noatp col-noatp">
           <div class="card-header">
             <div class="card-title">
-              <span class="badge badge-noatp">NO ATP</span>
-              <span>Distribución y Composición Territorial</span>
+              <span class="badge badge-noatp" data-i18n="tNo">NO ATP</span>
+              <span data-i18n="t084">Distribución y Composición Territorial</span>
             </div>
-            <span class="card-subtext">Base: 1.004 Mujeres No ATP Comerciales</span>
+            <span class="card-subtext" data-i18n="t106">Base: 232 Mujeres No ATP (≥0,5 UTAs)</span>
           </div>
 
           <div class="atp-subsector-narrative" style="display: flex; flex-direction: column; gap: 14px; margin-top: 10px;">
             <!-- Celda I71 -->
             <div class="insight-pill-card pill-amber">
               <div class="pill-header">
-                <span class="pill-tag tag-amber">Distribución Territorial NO ATP</span>
-                <h4 class="pill-title">Jata Ondo y Enkarterrialde Concentran la Mitad del Colectivo</h4>
+                <span class="pill-tag tag-amber" data-i18n="t086">Distribución Territorial NO ATP</span>
+                <h4 class="pill-title" data-i18n="t107">Jata Ondo y Enkarterrialde Concentran Casi la Mitad del Colectivo</h4>
               </div>
               <div class="pill-body">
-                <p>La distribución territorial es bastante similar entre hombres y mujeres NO ATP. <strong>Jata Ondo concentra el mayor peso en ambos casos, con un 25% de los hombres y 26% de las mujeres</strong>, seguida de <strong>Enkarterrialde, con un 25% de los hombres y un 21% de las mujeres</strong>.</p>
-                <p>En <strong>Urremendi y Lea-Artibai</strong>, las mujeres tienen un peso relativo ligeramente mayor que los hombres: 15% frente a 12% y 13% frente a 10%, respectivamente. En el resto de comarcas, los porcentajes son muy similares.</p>
-                <div class="pill-summary-box summary-amber">
-                  <strong>Dato clave para la infografía:</strong> <strong>Jata Ondo concentra el 26% de las mujeres NO ATP</strong> (261 mujeres), el porcentaje más alto entre todas las comarcas de Bizkaia.
+                <p data-i18n="t108">La comarca principal cambia según el género. <strong>Jata Ondo concentra el 25% de las mujeres y el 21% de los hombres</strong>, mientras que <strong>Enkarterrialde concentra el 28% de los hombres y el 19% de las mujeres</strong>.</p>
+                <p data-i18n="t109">En <strong>Urremendi</strong>, las mujeres tienen un peso relativo algo mayor que los hombres (17% frente a 14%). En Gorbeialde (15% y 15%), Urkiola (13% y 12%) y Lea-Artibai (9% y 8%), los porcentajes de mujeres y hombres son muy similares.</p>
+                <div class="pill-summary-box summary-amber" data-i18n="t110">
+                  <strong>Dato clave:</strong> <strong>Jata Ondo concentra el 25% de las mujeres NO ATP</strong> (59 mujeres), el porcentaje más alto entre todas las comarcas de Bizkaia.
                 </div>
               </div>
             </div>
@@ -2011,15 +2002,15 @@
             <!-- Celda P71 -->
             <div class="insight-pill-card pill-amber" style="border-top: 3px solid #D97706;">
               <div class="pill-header">
-                <span class="pill-tag tag-amber">Composición por Género según Comarca</span>
-                <h4 class="pill-title">Máxima Representatividad en Lea-Artibai y Urremendi</h4>
+                <span class="pill-tag tag-amber" data-i18n="t094">Composición por Género según Comarca</span>
+                <h4 class="pill-title" data-i18n="t111">Máxima Representatividad en Jata Ondo y Urremendi</h4>
               </div>
               <div class="pill-body">
-                <p>En todas las comarcas, los hombres tienen un peso mayor que las mujeres en el colectivo no profesional comercial.</p>
-                <p><strong>Lea-Artibai y Urremendi presentan la mayor proporción relativa de mujeres, con un 41% y 40%</strong>, respectivamente.</p>
-                <p>En el extremo contrario, <strong>Enkarterrialde (32%) y Jata Ondo (37%)</strong> presentan una menor proporción de mujeres.</p>
-                <div class="pill-summary-box summary-amber">
-                  <strong>Conclusión Territorial NO ATP:</strong> En el modelo comercial a tiempo parcial, la costa oriental (Lea-Artibai y Urremendi) alcanza los mayores índices de paridad femenina (40%-41%), mientras que las zonas con vocación extensiva como Enkarterrialde ven descender la cuota femenina no ATP hasta el 32%.
+                <p data-i18n="t112">En todas las comarcas, los hombres tienen un peso mayor que las mujeres en el colectivo no profesional comercial.</p>
+                <p data-i18n="t113"><strong>Jata Ondo y Urremendi presentan la mayor proporción relativa de mujeres, ambas con un 38%</strong>, seguidas de Lea-Artibai (37%) y Urkiola (36%).</p>
+                <p data-i18n="t114">En el extremo contrario, <strong>Enkarterrialde (25%) y Gorbeialde (32%)</strong> presentan una menor proporción de mujeres.</p>
+                <div class="pill-summary-box summary-amber" data-i18n="t115">
+                  <strong>Conclusión Territorial NO ATP:</strong> La proporción de mujeres se sitúa entre el 36% y el 38% en cuatro de las seis comarcas, y desciende hasta el 25% en Enkarterrialde, la comarca que, en cambio, reúne más mujeres ATP.
                 </div>
               </div>
             </div>
@@ -2042,9 +2033,7 @@
             </svg>
             <span id="txt-sec6-title">Pirámide de Edad y Alerta de Relevo Generacional</span>
           </h2>
-          <p class="section-desc" id="txt-sec6-desc">
-            Comparativa de la <strong>edad media</strong> y la distribución de las mujeres en los tramos oficiales: 18-40 años, 41-65 años y mayores de 65 años.
-          </p>
+          <p class="section-desc" id="txt-sec6-desc">Comparativa de la <strong>edad media</strong> y la distribución de las mujeres en los tramos oficiales: 18-40 años, 41-65 años y mayores de 65 años.</p>
         </div>
         <div class="section-badge-group">
           <span class="badge badge-atp" id="badge-atp-pill-6">ATP: 190 Mujeres</span>
@@ -2056,19 +2045,19 @@
       <div class="micro-kpi-grid">
         <div class="micro-kpi-box">
           <span class="micro-kpi-val atp-text">53 vs 64</span>
-          <span class="micro-kpi-lbl">Brecha de Edad Media · +11 años en NO ATP</span>
+          <span class="micro-kpi-lbl" data-i18n="t116">Brecha de Edad Media · +11 años en NO ATP</span>
         </div>
         <div class="micro-kpi-box">
-          <span class="micro-kpi-val atp-text">72,6%</span>
-          <span class="micro-kpi-lbl">Mujeres de 41-65 años ATP (138 titulares)</span>
+          <span class="micro-kpi-val atp-text" data-i18n="t157">72,6%</span>
+          <span class="micro-kpi-lbl" data-i18n="t117">Mujeres de 41-65 años ATP (138 titulares)</span>
         </div>
         <div class="micro-kpi-box kpi-emerald">
-          <span class="micro-kpi-val atp-text">44,2%</span>
-          <span class="micro-kpi-lbl">Enkarterrialde · Concentra el 44,2% de mujeres maduras ATP (41–65 a.)</span>
+          <span class="micro-kpi-val atp-text" data-i18n="t158">44,2%</span>
+          <span class="micro-kpi-lbl" data-i18n="t118">Enkarterrialde · Concentra el 44,2% de las mujeres ATP de 41–65 años</span>
         </div>
         <div class="micro-kpi-box kpi-emerald">
-          <span class="micro-kpi-val atp-text">31,8%</span>
-          <span class="micro-kpi-lbl">Urkiola · Líder de juventud femenina ATP (18–40 años)</span>
+          <span class="micro-kpi-val atp-text" data-i18n="t159">31,8%</span>
+          <span class="micro-kpi-lbl" data-i18n="t119">Urkiola · De sus mujeres ATP, el 31,8% tiene 18–40 años (7 de 22)</span>
         </div>
       </div>
 
@@ -2087,13 +2076,13 @@
             <!-- Datos Pirámide ATP -->
             <div class="atp-subsector-data">
               <div class="metric-hero">
-                <span class="metric-val atp-text">53 años</span>
+                <span class="metric-val atp-text" data-i18n="t160">53 años</span>
                 <span class="metric-unit" id="txt-sec6-atp-unit">edad media (frente a 64 en No ATP)</span>
               </div>
 
               <div class="segment-list" id="list-edad-atp"></div>
 
-              <div class="pill-summary-box summary-emerald" style="margin-top: 14px;">
+              <div class="pill-summary-box summary-emerald" style="margin-top: 14px;" data-i18n="t120">
                 <strong>Pirámide Sostenible:</strong> El <strong>86,3% de las mujeres profesionales en activo son menores de 65 años</strong>, concentrando su núcleo en la etapa de máxima experiencia productiva y consolidación técnica.
               </div>
             </div>
@@ -2102,15 +2091,15 @@
             <div class="atp-subsector-narrative" id="txt-sec6-atp-text">
               <div class="insight-pill-card pill-emerald">
                 <div class="pill-header">
-                  <span class="pill-tag tag-emerald">Estructura Demográfica ATP</span>
-                  <h4 class="pill-title">Concentración en Madurez y Dinámica de Relevo</h4>
+                  <span class="pill-tag tag-emerald" data-i18n="t121">Estructura Demográfica ATP</span>
+                  <h4 class="pill-title" data-i18n="t122">Concentración en Madurez y Dinámica de Relevo</h4>
                 </div>
                 <div class="pill-body">
-                  <p>La distribución por edad muestra una estructura similar entre hombres y mujeres ATP, con una clara <strong>concentración en el tramo de 41 a 65 años. Este grupo representa el 69% de los hombres ATP y el 73% de las mujeres</strong>.</p>
-                  <p>En el grupo de <strong>18 a 40 años, los hombres tienen un mayor peso relativo, con un 24%, frente al 17% de las mujeres</strong>. Esta diferencia se invierte en el grupo de mayores de 65 años, donde las mujeres representan el <strong>10% y los hombres el 7%</strong>.</p>
-                  <p>Se observa una mayor presencia relativa de hombres en el tramo más joven y de mujeres en el tramo de mayor edad.</p>
-                  <div class="pill-summary-box summary-emerald">
-                    <strong>Dato clave para la infografía:</strong> El <strong>72,6% de las mujeres ATP se concentra entre 41 y 65 años</strong> (138 titulares), formando el núcleo productivo del agro profesional en Bizkaia.
+                  <p data-i18n="t123">La distribución por edad muestra una estructura similar entre hombres y mujeres ATP, con una clara <strong>concentración en el tramo de 41 a 65 años. Este grupo representa el 69% de los hombres ATP y el 73% de las mujeres</strong>.</p>
+                  <p data-i18n="t124">En el grupo de <strong>18 a 40 años, los hombres tienen un mayor peso relativo, con un 24%, frente al 17% de las mujeres</strong>. Esta diferencia se invierte en el grupo de mayores de 65 años, donde las mujeres representan el <strong>10% y los hombres el 7%</strong>.</p>
+                  <p data-i18n="t125">Se observa una mayor presencia relativa de hombres en el tramo más joven y de mujeres en el tramo de mayor edad.</p>
+                  <div class="pill-summary-box summary-emerald" data-i18n="t126">
+                    <strong>Dato clave:</strong> El <strong>72,6% de las mujeres ATP se concentra entre 41 y 65 años</strong> (138 titulares), formando el núcleo productivo del agro profesional en Bizkaia.
                   </div>
                 </div>
               </div>
@@ -2123,8 +2112,8 @@
         <div class="card card-noatp col-noatp">
           <div class="card-header">
             <div class="card-title">
-              <span class="badge badge-noatp">NO ATP</span>
-              <span id="txt-sec6-noatp-card-title">Demografía Femenina Comercial</span>
+              <span class="badge badge-noatp" data-i18n="tNo">NO ATP</span>
+              <span id="txt-sec6-noatp-card-title">Demografía Femenina No ATP</span>
             </div>
             <span class="card-subtext" id="txt-sec6-noatp-base">Edad Media: 64 años (Base: 232 Mujeres No ATP ≥0,5 UTAs)</span>
           </div>
@@ -2133,13 +2122,13 @@
             <!-- Datos Pirámide NO ATP -->
             <div class="atp-subsector-data">
               <div class="metric-hero">
-                <span class="metric-val noatp-text">64 años</span>
+                <span class="metric-val noatp-text" data-i18n="t161">64 años</span>
                 <span class="metric-unit" id="txt-sec6-noatp-unit">edad media (riesgo de cese)</span>
               </div>
 
               <div class="segment-list" id="list-edad-noatp"></div>
 
-              <div class="pill-summary-box summary-amber" style="margin-top: 14px; border-left: 3px solid #DC2626;">
+              <div class="pill-summary-box summary-amber" style="margin-top: 14px; border-left: 3px solid #DC2626;" data-i18n="t127">
                 <strong style="color: #DC2626;">Alerta Demográfica:</strong> <strong>119 mujeres (51,3%) superan los 65 años</strong> (frente al 27,0% de los hombres). Más de la mitad de las explotaciones comerciales no profesionales (≥0,5 UTAs) afrontan riesgo de cese en esta década por jubilación sin relevo tutelado.
               </div>
             </div>
@@ -2148,14 +2137,14 @@
             <div class="atp-subsector-narrative" id="txt-sec6-noatp-text">
               <div class="insight-pill-card pill-amber">
                 <div class="pill-header">
-                  <span class="pill-tag tag-amber">Distribución por Edad NO ATP</span>
-                  <h4 class="pill-title">Estructura Envejecida y Déficit Juvenil</h4>
+                  <span class="pill-tag tag-amber" data-i18n="t128">Distribución por Edad NO ATP</span>
+                  <h4 class="pill-title" data-i18n="t129">Estructura Envejecida y Déficit Juvenil</h4>
                 </div>
                 <div class="pill-body">
-                  <p>La distribución por edad muestra una <strong>estructura significativamente más envejecida entre las mujeres no ATP que entre los hombres</strong>. En el colectivo femenino (≥0,5 UTAs), más de la mitad se encuentra en el tramo de <strong>mayores de 65 años (51,3% · 119 titulares)</strong>, frente al <strong>27,0% de los hombres (124 titulares)</strong>.</p>
-                  <p>En el grupo de 41 a 65 años, los hombres tienen un peso relativo mayor, con un <strong>59,5% (273 titulares), frente al 41,4% de las mujeres (96 titulares)</strong>. En el tramo joven (18 a 40 años), los hombres suponen el <strong>13,5% (62 titulares) y las mujeres el 7,3% (17 titulares)</strong>.</p>
-                  <div class="pill-summary-box summary-amber">
-                    <strong>Dato destacado para la infografía:</strong> El <strong>51,3% de las mujeres NO ATP comerciales supera los 65 años</strong> (frente al 27,0% de los hombres), mientras que <strong>solo el 7,3% tiene entre 18 y 40 años</strong> (17 mujeres en toda Bizkaia).
+                  <p data-i18n="t130">La distribución por edad muestra una <strong>estructura significativamente más envejecida entre las mujeres no ATP que entre los hombres</strong>. En el colectivo femenino (≥0,5 UTAs), más de la mitad se encuentra en el tramo de <strong>mayores de 65 años (51,3% · 119 titulares)</strong>, frente al <strong>27,0% de los hombres (124 titulares)</strong>.</p>
+                  <p data-i18n="t131">En el grupo de 41 a 65 años, los hombres tienen un peso relativo mayor, con un <strong>59,5% (273 titulares), frente al 41,4% de las mujeres (96 titulares)</strong>. En el tramo joven (18 a 40 años), los hombres suponen el <strong>13,5% (62 titulares) y las mujeres el 7,3% (17 titulares)</strong>.</p>
+                  <div class="pill-summary-box summary-amber" data-i18n="t132">
+                    <strong>Dato destacado:</strong> El <strong>51,3% de las mujeres NO ATP supera los 65 años</strong> (frente al 27,0% de los hombres), mientras que <strong>solo el 7,3% tiene entre 18 y 40 años</strong> (17 mujeres en toda Bizkaia).
                   </div>
                 </div>
               </div>
@@ -2180,7 +2169,7 @@
       <div class="footer-links">
         <a href="#bloque-subsectores" id="txt-footer-link-1">Subsectores</a>
         <a href="#bloque-superficie" id="txt-footer-link-2">Superficie</a>
-        <a href="#bloque-ecologico" id="txt-footer-link-3">Ecológico (ATP)</a>
+        <a href="#bloque-ecologico" id="txt-footer-link-3">Ecológico (Solo ATP)</a>
         <a href="#bloque-comarcas" id="txt-footer-link-4">Comarcas</a>
         <a href="#bloque-edad" id="txt-footer-link-5">Edad y Relevo</a>
       </div>
@@ -2254,156 +2243,134 @@
         "nombre": "EXPLOTACIONES DE BOVINOS ESPECIALIZADAS: ORIENTACIÓN CRIA Y CARNE",
         "h": 291,
         "m": 155,
-        "pct_m_de_1004": 66.81,
         "pct_m_de_232": 66.81
       },
       {
         "nombre": "EXPLOTACIONES DE OVINOS ESPECIALIZADAS",
         "h": 32,
         "m": 18,
-        "pct_m_de_1004": 7.76,
         "pct_m_de_232": 7.76
       },
       {
         "nombre": "EXPLOTACIONES NO CLASIFICADAS",
         "h": 6,
         "m": 3,
-        "pct_m_de_1004": 1.29,
         "pct_m_de_232": 1.29
       },
       {
         "nombre": "EXPLOTACIONES ESPECIALIZADAS EN HORTALIZAS AL AIRE LIBRE",
         "h": 20,
         "m": 6,
-        "pct_m_de_1004": 2.59,
         "pct_m_de_232": 2.59
       },
       {
         "nombre": "EXPLOTACIONES ESPECIALIZADAS EN HORTALIZAS EN INVERNADERO",
         "h": 27,
         "m": 19,
-        "pct_m_de_1004": 8.19,
         "pct_m_de_232": 8.19
       },
       {
         "nombre": "EXPLOTACIONES FRUTÍCOLAS ESPECIALIZADAS",
         "h": 21,
         "m": 5,
-        "pct_m_de_1004": 2.16,
         "pct_m_de_232": 2.16
       },
       {
         "nombre": "EXPLOTACIONES ESPECIALIZADAS EN VITICULTURA",
         "h": 21,
         "m": 12,
-        "pct_m_de_1004": 5.17,
         "pct_m_de_232": 5.17
       },
       {
         "nombre": "EXPLOTACIONES DE HERBÍVOROS",
         "h": 9,
         "m": 4,
-        "pct_m_de_1004": 1.72,
         "pct_m_de_232": 1.72
       },
       {
         "nombre": "EXPLOTACIONES DE CAPRINOS ESPECIALIZADAS",
         "h": 6,
         "m": 1,
-        "pct_m_de_1004": 0.43,
         "pct_m_de_232": 0.43
       },
       {
         "nombre": "EXPLOTACIONES DE BOVINOS ESPECIALIZADAS: ORIENTACIÓN LECHE",
         "h": 5,
         "m": 2,
-        "pct_m_de_1004": 0.86,
         "pct_m_de_232": 0.86
       },
       {
         "nombre": "EXPLOTACIONES DE AVES PONEDORAS ESPECIALIZADAS",
         "h": 8,
         "m": 1,
-        "pct_m_de_1004": 0.43,
         "pct_m_de_232": 0.43
       },
       {
         "nombre": "EXPLOTACIONES ESPECIALIZADAS EN FLORICULTURA Y PLANTAS ORNAMENTALES EN INVERNADERO",
         "h": 0,
         "m": 2,
-        "pct_m_de_1004": 0.86,
         "pct_m_de_232": 0.86
       },
       {
         "nombre": "EXPLOTACIONES APÍCOLAS",
         "h": 9,
         "m": 3,
-        "pct_m_de_1004": 1.29,
         "pct_m_de_232": 1.29
       },
       {
         "nombre": "EXPLOTACIONES ESPECIALIZADAS EN FLORICULTURA Y PLANTAS ORNAMENTALES AL AIRE LIBRE",
         "h": 1,
         "m": 1,
-        "pct_m_de_1004": 0.43,
         "pct_m_de_232": 0.43
       },
       {
         "nombre": "EXPLOTACIONES QUE COMBINAN LA CRÍA Y ENGORDE DE PORCINOS",
         "h": 1,
         "m": 0,
-        "pct_m_de_1004": 0,
         "pct_m_de_232": 0
       },
       {
         "nombre": "EXPLOTACIONES ESPECIALIZADAS EN CEREALICULTURA (DISTINTA DE LA DE ARROZ), EN CULTIVO DE PLANTAS OLEAGINOSAS Y PROTEAGINOSAS",
         "h": 0,
         "m": 0,
-        "pct_m_de_1004": 0,
         "pct_m_de_232": 0
       },
       {
         "nombre": "EXPLOTACIONES ESPECIALIZADAS EN CULTIVO DE SETAS",
         "h": 1,
         "m": 0,
-        "pct_m_de_1004": 0,
         "pct_m_de_232": 0
       },
       {
         "nombre": "EXPLOTACIONES DE AVES DE CORRAL DE CARNE ESPECIALIZADAS",
         "h": 1,
         "m": 0,
-        "pct_m_de_1004": 0,
         "pct_m_de_232": 0
       }
     ],
     "superficie": [
       {
-        "estrato": "Muy pequeña: < 5 ha",
+        "estrato": "Muy pequeña: menos de 5 ha",
         "h": 134,
         "m": 96,
-        "pct_m_de_1004": 41.38,
         "pct_m_de_232": 41.38
       },
       {
         "estrato": "Pequeña: 5–20 ha",
         "h": 191,
         "m": 85,
-        "pct_m_de_1004": 36.64,
         "pct_m_de_232": 36.64
       },
       {
         "estrato": "Mediana: 20–50 ha",
         "h": 106,
         "m": 45,
-        "pct_m_de_1004": 19.4,
         "pct_m_de_232": 19.4
       },
       {
         "estrato": "Grande: > 50 ha",
         "h": 28,
         "m": 6,
-        "pct_m_de_1004": 2.59,
         "pct_m_de_232": 2.59
       }
     ],
@@ -2412,7 +2379,6 @@
         "tipo": "Certificado ecológico",
         "h": 23,
         "m": 9,
-        "pct_m_de_1004": 3.88,
         "pct_m_de_232": 3.88
       }
     ],
@@ -2421,43 +2387,37 @@
         "comarca": "Jata Ondo",
         "h": 95,
         "m": 59,
-        "pct_m_de_1004": 25.65,
-        "pct_m_de_232": 25.65
+        "pct_m_de_232": 25.43
       },
       {
         "comarca": "Enkarterrialde",
         "h": 129,
         "m": 44,
-        "pct_m_de_1004": 19.13,
-        "pct_m_de_232": 19.13
+        "pct_m_de_232": 18.97
       },
       {
         "comarca": "Urremendi",
         "h": 66,
         "m": 40,
-        "pct_m_de_1004": 17.39,
-        "pct_m_de_232": 17.39
+        "pct_m_de_232": 17.24
       },
       {
         "comarca": "Gorbeialde",
         "h": 71,
         "m": 34,
-        "pct_m_de_1004": 14.78,
-        "pct_m_de_232": 14.78
+        "pct_m_de_232": 14.66
       },
       {
         "comarca": "Urkiola",
         "h": 55,
         "m": 31,
-        "pct_m_de_1004": 13.48,
-        "pct_m_de_232": 13.48
+        "pct_m_de_232": 13.36
       },
       {
         "comarca": "Lea-Artibai",
         "h": 38,
         "m": 22,
-        "pct_m_de_1004": 9.57,
-        "pct_m_de_232": 9.57
+        "pct_m_de_232": 9.48
       }
     ],
     "forma_juridica": [
@@ -2465,56 +2425,48 @@
         "forma": "Persona física",
         "h": 422,
         "m": 218,
-        "pct_m_de_1004": 93.97,
         "pct_m_de_232": 93.97
       },
       {
         "forma": "Sociedad limitada",
         "h": 25,
         "m": 7,
-        "pct_m_de_1004": 3.02,
         "pct_m_de_232": 3.02
       },
       {
         "forma": "Comunidad de bienes",
         "h": 4,
         "m": 3,
-        "pct_m_de_1004": 1.29,
         "pct_m_de_232": 1.29
       },
       {
         "forma": "Sociedad civil",
         "h": 4,
         "m": 3,
-        "pct_m_de_1004": 1.29,
         "pct_m_de_232": 1.29
       },
       {
         "forma": "Sociedad agraria de transformación",
         "h": 0,
         "m": 1,
-        "pct_m_de_1004": 0.43,
         "pct_m_de_232": 0.43
       },
       {
         "forma": "Titularidad compartida",
         "h": 1,
         "m": 0,
-        "pct_m_de_1004": 0,
         "pct_m_de_232": 0
       },
       {
         "forma": "Cooperativa",
         "h": 2,
         "m": 0,
-        "pct_m_de_1004": 0,
         "pct_m_de_232": 0
       },
       {
         "forma": "Asociaciones",
         "h": 1,
         "m": 0,
-        "pct_m_de_1004": 0,
         "pct_m_de_232": 0
       }
     ]
@@ -2648,7 +2600,7 @@
     ],
     "superficie": [
       {
-        "estrato": "Muy pequeña: 0,5 - 5 ha",
+        "estrato": "Muy pequeña: menos de 5 ha",
         "h": 113,
         "m": 61,
         "pct_m_de_190": 32.11
@@ -2685,7 +2637,7 @@
         "comarca": "Enkarterrialde",
         "h": 107,
         "m": 78,
-        "pct_m_de_190": 41.05
+        "pct_m_de_190": 41.1
       },
       {
         "comarca": "Jata Ondo",
@@ -2695,25 +2647,25 @@
       },
       {
         "comarca": "Gorbeialde",
-        "h": 51,
-        "m": 29,
-        "pct_m_de_190": 15.26
+        "h": 45,
+        "m": 26,
+        "pct_m_de_190": 13.68
       },
       {
         "comarca": "Urkiola",
-        "h": 42,
-        "m": 19,
-        "pct_m_de_190": 10
+        "h": 51,
+        "m": 22,
+        "pct_m_de_190": 11.58
       },
       {
         "comarca": "Urremendi",
-        "h": 27,
-        "m": 20,
-        "pct_m_de_190": 10.53
+        "h": 24,
+        "m": 19,
+        "pct_m_de_190": 10.0
       },
       {
         "comarca": "Lea-Artibai",
-        "h": 25,
+        "h": 24,
         "m": 13,
         "pct_m_de_190": 6.84
       }
@@ -2777,15 +2729,15 @@
         "printBtn": "Imprimir Informe",
         "heroBadge": "INFORME FORAL · OBSERVATORIO AGRARIO Y PERSPECTIVA DE GÉNERO · ELABORADO POR AMATERRA",
         "heroTitle": "Situación de las Mujeres en el Sector Agrario de Bizkaia",
-        "heroSubtitle": "Análisis estructural diferenciado y segmentado entre las <strong>Mujeres Profesionales a Título Principal (ATP)</strong> y el de explotaciones comerciales <strong>No ATP</strong> igual o mayor a 0,5 UTAs, basado en los registros oficiales de la Diputación Foral de Bizkaia.",
+        "heroSubtitle": "Análisis diferenciado de las <strong>Mujeres Profesionales a Título Principal (ATP)</strong> y de las explotaciones <strong>No ATP</strong> con fines de mercado de 0,5 UTAs o más, basado en los registros oficiales de la Diputación Foral de Bizkaia.",
         "kpi1Lbl": "Censo Total Bizkaia",
-        "kpi1Desc": "3.664 Mujeres (30,2%) | 8.462 Hombres",
+        "kpi1Desc": "3.664 Mujeres (30,2%) | 8.464 Hombres",
         "kpi2Lbl": "NO ATP Mercado (≥0,5 UTAs)",
         "kpi2Val": "691",
         "kpi2Desc": "232 Mujeres (33,6%) | 459 Hombres",
         "kpi3Lbl": "Universo ATP (Profesional)",
         "kpi3Val": "190 Mujeres",
-        "kpi3Desc": "El 16% de las personas con fines de mercado son ATP. Mujeres representan el 36%, frente al 64% hombres.",
+        "kpi3Desc": "El 16% de las personas productoras con fines de mercado son ATP en Bizkaia. Las mujeres representan el 36% de las personas ATP, frente al 64% de los hombres.",
         "kpi4Lbl": "Universo NO ATP (Mercado)",
         "kpi4Val": "232 Mujeres",
         "kpi4Desc": "33,6% de los 691 No ATPs comerciales (≥0,5 UTAs)",
@@ -2806,71 +2758,41 @@
         "sec1ChartBadge": "Top 8 Subsectores",
         "sec1AtpCardTitle": "Subsectores en Mujeres Profesionales ATP",
         "sec1AtpBase": "Base: 190 Mujeres ATP (100%)",
-        "sec1AtpUnit": "en Bovinos Cría y Carne (83 mujeres)",
-        "sec1AtpText": "En el sector ATP destaca además una fuerte presencia en <strong>bovinos de leche (13,2%)</strong> y <strong>hortalizas de invernadero (8,9%)</strong>, sectores de alta exigencia laboral e inversión tecnológica.",
         "sec1AtpBtn": "Mostrar tabla completa de 15 subsectores ATP",
         "sec1NoatpCardTitle": "Subsectores en NO ATP ≥0,5 UTAs",
-        "sec1NoatpBase": "Base: 1.004 Mujeres No ATP (100%)",
-        "sec1NoatpUnit": "en Bovinos Cría y Carne (448 mujeres)",
-        "sec1NoatpText": "En el colectivo No ATP, el segundo y tercer puesto corresponden al <strong>ovino tradicional (12,2%)</strong> y a explotaciones <strong>no clasificadas (10,4%)</strong>, mientras que el bovino de leche apenas alcanza el 1%.",
+        "sec1NoatpBase": "Base: 232 Mujeres No ATP (≥0,5 UTAs)",
         "sec1NoatpBtn": "Mostrar tabla completa de 18 subsectores NO ATP",
         "sec1InsightTitle": "Conclusión Analítica: Diferenciación Productiva",
-        "sec1InsightText": "Aunque el <strong>bovino de carne</strong> es el pilar en ambos grupos (~44%), el perfil ATP profesional muestra una presencia decisiva en <strong>bovinos de leche (13,2% vs 1,0%)</strong> y en <strong>invernadero hortícola (8,9% vs 6,0%)</strong>, actividades con altos requerimientos de capital, tecnología y dedicación plena. En contraste, el colectivo No ATP exhibe una fuerte concentración en <strong>ovino extensivo (12,2%)</strong> y huerta al aire libre no mecanizada (7,8%).",
+        "sec1InsightText": "El <strong>bovino de carne</strong> es la principal actividad en ambos grupos, pero pesa mucho más entre las mujeres No ATP (<strong>66,8% frente a 43,7%</strong>). El perfil ATP está más diversificado y destaca en <strong>bovino de leche (13,2% frente a 0,9%)</strong>, una actividad con altos requerimientos de capital, tecnología y dedicación plena. La <strong>huerta en invernadero</strong> tiene un peso parecido en ambos grupos (9,0% y 8,2%), y el <strong>ovino</strong> pesa más en No ATP (7,8% frente a 4,7%).",
         "sec2Tag": "INDICADOR ESTRUCTURAL 2",
         "sec2Title": "Dimensión y Superficie de las Explotaciones",
-        "sec2Desc": "Distribución del <strong>% del total de mujeres por estratos de superficie</strong> (0,5-5 ha, 5-20 ha, 20-50 ha, >50 ha).",
+        "sec2Desc": "Distribución del <strong>% del total de mujeres por estratos de superficie</strong> (menos de 5 ha, 5-20 ha, 20-50 ha y más de 50 ha).",
         "sec2ChartTitle": "Contraste Dimensional: % de Mujeres según Estrato de Hectáreas",
         "sec2ChartBadge": "4 Estratos Oficiales",
         "sec2AtpCardTitle": "Superficie en Mujeres Profesionales",
         "sec2AtpBase": "Base: 190 Mujeres ATP",
-        "sec2AtpUnit": "supera las 5 hectáreas (129 mujeres)",
-        "sec2AtpText": "Estructura equilibrada: el <strong>40,5%</strong> de las mujeres profesionales gestiona fincas medianas o grandes (>20 ha), con un 14,2% en explotaciones de más de 50 hectáreas.",
-        "sec2NoatpCardTitle": "Superficie en Explotaciones Comerciales",
-        "sec2NoatpBase": "Base: 1.004 Mujeres No ATP",
-        "sec2NoatpUnit": "en minifundio < 5 hectáreas (749 mujeres)",
-        "sec2NoatpText": "Extrema fragmentación: <strong>3 de cada 4 mujeres</strong> no alcanzan las 5 hectáreas, y solo un <strong>0,6%</strong> (6 mujeres en todo Bizkaia) tiene más de 50 ha.",
+        "sec2NoatpCardTitle": "Superficie en Explotaciones No ATP",
+        "sec2NoatpBase": "Base: 232 Mujeres No ATP (≥0,5 UTAs)",
         "sec3Tag": "INDICADOR ESTRUCTURAL 3",
-        "sec3Title": "Sostenibilidad y Producción Ecológica Oficial (ATP)",
+        "sec3Title": "Sostenibilidad y Producción Ecológica (ATP)",
         "sec3Desc": "Análisis de la <strong>producción ecológica en las mujeres profesionales ATP</strong>. Las mujeres No ATP se excluyen del cómputo ecológico según las directrices forales.",
-        "sec3BannerTag": "FACTOR MULTIPLICADOR CLAVE",
-        "sec3BannerTitle": "La condición ATP multiplica por 6,5 la tasa de producción ecológica femenina",
-        "sec3BannerDesc": "El <strong>11,6%</strong> de las mujeres ATP son ecológicas (22 de 190), frente a solo el <strong>1,8%</strong> en No ATP (18 de 1.004).",
-        "sec3BannerKpiLbl": "Tasa Eco Femenina ATP",
         "sec3AtpCardTitle": "Producción Ecológica en ATP",
-        "sec3AtpBase": "Base: 190 Mujeres ATP",
+        "sec3AtpBase": "Base: 190 Mujeres ATP (22 en producción ecológica)",
         "sec3AtpUnit": "con actividad ecológica (22 mujeres)",
-        "sec3AtpText": "Un total de <strong>22 mujeres profesionales ATP (11,58%)</strong> gestionan explotaciones con certificación ecológica oficial en Bizkaia, frente a <strong>32 hombres (9,44%)</strong>.",
-        "sec3AtpNote": "<strong>Liderazgo femenino en el sector eco ATP:</strong> Las 22 mujeres representan el <strong>40,7% de todas las explotaciones ecológicas profesionales</strong> de Bizkaia (54 en total: 32 hombres y 22 mujeres).",
-        "sec3NoatpCardTitle": "Producción Ecológica en NO ATP",
-        "sec3NoatpBase": "Base: 1.004 Mujeres No ATP",
-        "sec3NoatpUnit": "con actividad ecológica (18 mujeres)",
-        "sec3NoatpText": "De las 1.004 mujeres comerciales No ATP: solo <strong>13 cuentan con certificado oficial</strong> (1,29%), 2 en parte (0,20%) y 3 en proceso (0,30%).",
-        "sec3NoatpNote": "<strong>Peso femenino en No ATP:</strong> Las 18 mujeres representan el <strong>28,6%</strong> de los 63 ecológicos No ATP comerciales (45 hombres y 18 mujeres).",
+        "sec3AtpText": "<strong>22 mujeres profesionales ATP (11,6%)</strong> producen en ecológico en Bizkaia, frente a <strong>32 hombres (9,4%)</strong>.",
+        "sec3AtpNote": "<strong>Liderazgo femenino en el sector eco ATP:</strong> Las mujeres representan el <strong>40,7% de todas las explotaciones ecológicas profesionales</strong> (54 en total: 32 hombres y 22 mujeres).",
         "sec4Tag": "INDICADOR ESTRUCTURAL 4",
         "sec4Title": "Distribución Territorial por ADRs",
-        "sec4Desc": "Análisis del <strong>% del total de mujeres por comarca</strong> en las 6 ADRs de Bizkaia. Revela una divergencia geográfica radical en la localización del talento profesional frente a las explotaciones comerciales no ATP.",
+        "sec4Desc": "Análisis del <strong>% del total de mujeres por comarca</strong> en las 6 ADRs de Bizkaia, con diferencias claras entre las mujeres ATP y las No ATP.",
         "sec4ChartTitle": "Distribución Comarcal Comparativa: % de Mujeres en cada Comarca",
         "sec4ChartBadge": "6 Comarcas de Bizkaia",
-        "sec5Tag": "INDICADOR ESTRUCTURAL 5",
-        "sec5Title": "Condición Jurídica y Modelos de Titularidad",
-        "sec5Desc": "Análisis del <strong>% de forma jurídica dentro del total de mujeres</strong>. Muestra cómo la profesionalización fomenta fórmulas asociativas compartidas frente al individualismo de la persona física.",
-        "sec5AtpCardTitle": "Modelos Jurídicos en ATP",
-        "sec5AtpBase": "Base: 190 Mujeres ATP",
-        "sec5AtpUnit": "en fórmulas societarias y asociativas (38 mujeres)",
-        "sec5AtpText": "El <strong>80,0%</strong> son personas físicas individuales, pero existe una presencia destacada de <strong>Comunidades de Bienes (9,47%)</strong>, <strong>Sociedades Civiles (6,32%)</strong> y <strong>Titularidad Compartida (1,58%)</strong>.",
-        "sec5NoatpCardTitle": "Modelos Jurídicos en NO ATP",
-        "sec5NoatpBase": "Base: 1.004 Mujeres No ATP",
-        "sec5NoatpUnit": "persona física individual (956 mujeres)",
-        "sec5NoatpText": "Hegemonía casi total de la persona física aislada. Las Comunidades de Bienes apenas representan el 0,80% y <strong>no hay ninguna explotación registrada bajo Titularidad Compartida (0,0%)</strong>.",
-        "sec5InsightTitle": "Conclusión Analítica: Colectivización y Protección Laboral",
-        "sec5InsightText": "La profesionalización actúa como un motor de estructuración jurídica. En el segmento ATP, <strong>1 de cada 5 mujeres (20%)</strong> opta por figuras como Comunidades de Bienes, Sociedades Civiles o Titularidad Compartida (Ley 35/2011), lo que reduce el riesgo financiero individual y asegura visibilidad en las cotizaciones a la Seguridad Social agraria. En el segmento No ATP, el 95,2% opera bajo persona física tradicional con nula penetración de la cotitularidad formal.",
-        "sec6Tag": "INDICADOR ESTRUCTURAL 6",
+        "sec6Tag": "INDICADOR ESTRUCTURAL 5",
         "sec6Title": "Pirámide de Edad y Alerta de Relevo Generacional",
         "sec6Desc": "Comparativa de la <strong>edad media</strong> y la distribución de las mujeres en los tramos oficiales: 18-40 años, 41-65 años y mayores de 65 años.",
         "sec6AtpCardTitle": "Demografía Femenina Profesional",
-        "sec6AtpBase": "Edad Media: 53 años",
+        "sec6AtpBase": "Edad Media: 53 años (Base: 190 Mujeres ATP)",
         "sec6AtpUnit": "edad media (frente a 64 en No ATP)",
-        "sec6NoatpCardTitle": "Demografía Femenina Comercial",
+        "sec6NoatpCardTitle": "Demografía Femenina No ATP",
         "sec6NoatpBase": "Edad Media: 64 años (Base: 232 Mujeres No ATP ≥0,5 UTAs)",
         "sec6NoatpUnit": "edad media (riesgo de cese)",
         "footerTitle": "Diputación Foral de Bizkaia · Nekazaritza Saila",
@@ -2882,151 +2804,109 @@
         "sec2ChartNoatpTitle": "Estratos en NO ATP ≥0,5 UTAs (Hombres vs Mujeres)",
         "sec4ChartAtpTitle": "Distribución Territorial en ATP (Hombres vs Mujeres)",
         "sec4ChartNoatpTitle": "Distribución Territorial en NO ATP ≥0,5 UTAs (Hombres vs Mujeres)",
-        "thTotal": "Total",
-        "thParidad": "% Paridad (M)",
-        "thPctS190": "% s/190 M",
-        "thPctS232": "% s/232 M",
         "thSubsector": "Subsector",
         "thHombres": "Hombres",
         "thMujeres": "Mujeres",
         "thPctMujeresAtp": "% Mujeres (de 190)",
         "thPctMujeresNoatp": "% Mujeres (de 232)",
         "ageYoung": "Jóvenes (18 - 40 años)",
-        "ageMid": "Mujeres (41 - 65 años)",
+        "ageMid": "Edad madura (41 - 65 años)",
         "ageOld": "Mayores de 65 años",
         "ageOldAlert": "⚠️ Mayores de 65 años (Jubilación)",
         "hombresPrefix": "Hombres",
-        "mujeresPrefix": "Mujeres",
-        "chartAtpSeries": "Mujeres ATP (% de 190)",
-        "chartNoatpSeries": "Mujeres NO ATP (% de 1.004)"
+        "mujeresPrefix": "Mujeres"
       },
       "eu": {
         "govBrand": "BIZKAIKO FORU ALDUNDIA · DIPUTACIÓN FORAL DE BIZKAIA",
         "printBtn": "Txostena Inprimatu",
         "heroBadge": "FORU TXOSTENA · NEKAZARITZA BEHATOKIA ETA GENERO IKUSPEGIA · AMATERRAK EGINA",
         "heroTitle": "Emakumeen Egoera Bizkaiko Nekazaritza Sektorean",
-        "heroSubtitle": "Egitura-azterketa bereizia <strong>Nekazari Profesionalen (ATP)</strong> eta 0,5 UTA edo gehiagoko merkataritza-helburuko <strong>Ez-ATP</strong> ustiategien artean, Bizkaiko Foru Aldundiaren erregistro ofizialetan oinarritua.",
+        "heroSubtitle": "<strong>Emakume Nekazari Profesionalen (ATP)</strong> eta 0,5 UTA edo gehiagoko merkatu-helburuko <strong>EZ-ATP</strong> ustiategien azterketa bereizia, Bizkaiko Foru Aldundiaren erregistro ofizialetan oinarritua.",
         "kpi1Lbl": "Bizkaiko Errolda Guztira",
-        "kpi1Desc": "3.664 Emakume (%30,2) | 8.462 Gizon",
-        "kpi2Lbl": "Merkatu-helburuko EZ-ATP (≥0,5 LUA)",
+        "kpi1Desc": "3.664 Emakume (%30,2) | 8.464 Gizon",
+        "kpi2Lbl": "Merkatu-helburuko EZ-ATP (≥0,5 UTA)",
         "kpi2Val": "691",
-        "kpi2Desc": "232 Emakume (% 33,6) | 459 Gizon",
+        "kpi2Desc": "232 Emakume (%33,6) | 459 Gizon",
         "kpi3Lbl": "ATP Unibertsoa (Profesionala)",
         "kpi3Val": "190 Emakume",
-        "kpi3Desc": "Merkatuko ekoizleen %16 ATP dira. Emakumeak %36 dira, gizonak %64.",
+        "kpi3Desc": "Bizkaian, merkatu-helburuko ekoizleen %16 ATP dira. ATP pertsonen artean, emakumeak %36 dira, eta gizonak %64.",
         "kpi4Lbl": "EZ-ATP Unibertsoa (Merkatua)",
         "kpi4Val": "232 Emakume",
-        "kpi4Desc": "691 Ez-ATP komertzialen %33,6 (≥0,5 UTA)",
+        "kpi4Desc": "Merkatu-helburuko 691 EZ-ATP ustiategien %33,6 (≥0,5 UTA)",
         "viewDual": "Alderaketa Duala (Ondoan)",
         "viewAtp": "ATP Bakarrik (190 emakume)",
-        "viewNoatp": "EZ-ATP Bakarrik (232 emakume ≥0,5 LUA)",
+        "viewNoatp": "EZ-ATP Bakarrik (232 emakume ≥0,5 UTA)",
         "navChip1": "1. Azpisektoreak",
         "navChip2": "2. Azalera",
         "navChip3": "3. Ekologikoa (ATP Bakarrik)",
         "navChip4": "4. Eskualdeak",
         "navChip5": "5. Adina eta Erreleboa",
         "badgeAtpPill": "ATP: 190 Emakume",
-        "badgeNoatpPill": "EZ-ATP: 1.004 Emakume",
+        "badgeNoatpPill": "EZ-ATP: 232 Emakume (≥0,5 UTA)",
         "sec1Tag": "EGITURA-ADIERAZLEA 1",
         "sec1Title": "Banaketa Ekoizpen Azpisektoreen Arabera",
-        "sec1Desc": "<strong>Emakumeen guztizkoaren % azpisektoreka</strong> alderaketa. Ekoizpen-espezializazioen kontrastea ATP profesionalen (190 emakume) eta Ez-ATP segmentuaren (1.004 emakume) artean.",
+        "sec1Desc": "<strong>Emakumeen guztizkoaren ehunekoa azpisektoreka</strong>. ATP segmentu profesionalaren (190 emakume) eta EZ-ATP segmentuaren (232 emakume ≥0,5 UTA) ekoizpen-espezializazioen alderaketa.",
         "sec1ChartTitle": "Ekoizpen-espezializazioaren alderaketa zuzena (% emakumeak talde bakoitzean)",
         "sec1ChartBadge": "Top 8 Azpisektoreak",
         "sec1AtpCardTitle": "Azpisektoreak ATP Emakume Profesionaletan",
         "sec1AtpBase": "Oinarria: 190 Emakume ATP (%100)",
-        "sec1AtpUnit": "Haragitarako Behian (83 emakume)",
-        "sec1AtpText": "ATP sektorean, gainera, presentzia handia dute <strong>esnetarako behiak (%13,2)</strong> eta <strong>berotegiko baratzezaintzak (%8,9)</strong>, lan-eskakizun eta inbertsio teknologiko handiko sektoreak.",
         "sec1AtpBtn": "Erakutsi 15 ATP azpisektoreen taula osoa",
-        "sec1NoatpCardTitle": "EZ-ATPko Azpisektoreak ≥0,5 LUA",
-        "sec1NoatpBase": "Oinarria: 1.004 Emakume Ez-ATP (%100)",
-        "sec1NoatpUnit": "Haragitarako Behian (448 emakume)",
-        "sec1NoatpText": "Ez-ATP taldean, bigarren eta hirugarren postuak <strong>ardi tradizionalari (%12,2)</strong> eta <strong>sailkatu gabeko ustiategiei (%10,4)</strong> dagozkie; esnetarako behiak, berriz, apenas iristen den %1era.",
-        "sec1NoatpBtn": "Erakutsi 18 Ez-ATP azpisektoreen taula osoa",
+        "sec1NoatpCardTitle": "EZ-ATPko Azpisektoreak ≥0,5 UTA",
+        "sec1NoatpBase": "Oinarria: 232 Emakume EZ-ATP (≥0,5 UTA)",
+        "sec1NoatpBtn": "Erakutsi 18 EZ-ATP azpisektoreen taula osoa",
         "sec1InsightTitle": "Ondorio Analitikoa: Ekoizpen-Bereizketa",
-        "sec1InsightText": "Haragitarako behia bi taldeetan funtsezkoa den arren (~%44), ATP profil profesionalak presentzia erabakigarria du <strong>esnetarako behian (%13,2 vs %1,0)</strong> eta <strong>berotegiko baratzezaintzan (%8,9 vs %6,0)</strong>, kapital, teknologia eta dedikazio osoa eskatzen duten jarduerak. Aitzitik, Ez-ATP taldeak kontzentrazio handia du <strong>ardi estentsiboan (%12,2)</strong> eta aire zabaleko baratze ez-mekanizatuan (%7,8).",
+        "sec1InsightText": "<strong>Haragitarako behiak</strong> dira jarduera nagusia bi taldeetan, baina askoz pisu handiagoa dute EZ-ATP emakumeen artean (<strong>%66,8, eta ATPn %43,7</strong>). ATP profila anitzagoa da, eta <strong>esnetarako behietan</strong> nabarmentzen da (<strong>%13,2, eta EZ-ATPn %0,9</strong>); jarduera horrek kapital, teknologia eta dedikazio handia eskatzen ditu. <strong>Berotegiko barazkiek</strong> antzeko pisua dute bi taldeetan (%9,0 eta %8,2), eta <strong>ardiek</strong> pisu handiagoa dute EZ-ATPn (%7,8, eta ATPn %4,7).",
         "sec2Tag": "EGITURA-ADIERAZLEA 2",
         "sec2Title": "Ustiategien Dimentsioa eta Azalera",
-        "sec2Desc": "<strong>Emakumeen guztizkoaren % azalera-estratuen arabera</strong> (0,5-5 ha, 5-20 ha, 20-50 ha, >50 ha).",
+        "sec2Desc": "<strong>Emakumeen guztizkoaren ehunekoa azalera-estratuen arabera</strong> (5 ha baino gutxiago, 5-20 ha, 20-50 ha eta 50 ha baino gehiago).",
         "sec2ChartTitle": "Dimentsio-kontrastea: Emakumeen % hektarea-estratuaren arabera",
         "sec2ChartBadge": "4 Estratu Ofizialak",
         "sec2AtpCardTitle": "Azalera Emakume Profesionaletan",
         "sec2AtpBase": "Oinarria: 190 Emakume ATP",
-        "sec2AtpUnit": "5 hektarea baino gehiago ditu (129 emakume)",
-        "sec2AtpText": "Egitura orekatua: emakume profesionalen <strong>%40,5ek</strong> ustiategi ertain edo handiak (>20 ha) kudeatzen ditu, eta %14,2k 50 hektareatik gorako ustiategiak.",
-        "sec2NoatpCardTitle": "Azalera Merkataritza Ustiategietan",
-        "sec2NoatpBase": "Oinarria: 1.004 Emakume Ez-ATP",
-        "sec2NoatpUnit": "5 hektarea baino gutxiagoko lursailetan (749 emakume)",
-        "sec2NoatpText": "Muturreko zatikatzea: <strong>4 emakumetik 3k</strong> ez dute 5 hektarea lortzen, eta <strong>%0,6k</strong> baino ez (6 emakume Bizkaia osoan) ditu 50 ha baino gehiago.",
+        "sec2NoatpCardTitle": "Azalera EZ-ATP Ustiategietan",
+        "sec2NoatpBase": "Oinarria: 232 Emakume EZ-ATP (≥0,5 UTA)",
         "sec3Tag": "EGITURA-ADIERAZLEA 3",
-        "sec3Title": "Iraunkortasuna eta Ekoizpen Ekologiko Ofiziala (ATP)",
-        "sec3Desc": "<strong>ATP emakume profesionalen ekoizpen ekologikoaren</strong> azterketa. Ez-ATP emakumeak konputu ekologikotik kanpo geratzen dira foru-jarraibideen arabera.",
-        "sec3BannerTag": "FAKTORE BIDERKATZAILE NAGUSIA",
-        "sec3BannerTitle": "ATP izaerak 6,5 aldiz biderkatzen du emakumeen ekoizpen ekologikoaren tasa",
-        "sec3BannerDesc": "ATP emakumeen <strong>%11,6</strong> ekologikoak dira (190tik 22), Ez-ATP-ko <strong>%1,8aren</strong> aldean (1.004tik 18).",
-        "sec3BannerKpiLbl": "ATP Emakumeen Eko Tasa",
+        "sec3Title": "Iraunkortasuna eta Ekoizpen Ekologikoa (ATP)",
+        "sec3Desc": "<strong>ATP emakume profesionalen ekoizpen ekologikoaren</strong> azterketa. EZ-ATP emakumeak zenbaketa ekologikotik kanpo geratzen dira, foru-jarraibideen arabera.",
         "sec3AtpCardTitle": "Ekoizpen Ekologikoa ATPn",
-        "sec3AtpBase": "Oinarria: 190 Emakume ATP",
+        "sec3AtpBase": "Oinarria: 190 Emakume ATP (22 ekoizpen ekologikoan)",
         "sec3AtpUnit": "jarduera ekologikoarekin (22 emakume)",
-        "sec3AtpText": "ATP profesionaletako <strong>22 emakumek (%11,58)</strong> ziurtagiri ekologiko ofiziala duten ustiategiak kudeatzen dituzte Bizkaian, <strong>32 gizonen (%9,44)</strong> aldean.",
-        "sec3AtpNote": "<strong>Emakumeen lidergoa ATP eko sektorean:</strong> 22 emakume horiek Bizkaiko ustiategi ekologiko profesional guztien <strong>%40,7</strong> ordezkatzen dute (54 guztira: 32 gizon eta 22 emakume).",
-        "sec3NoatpCardTitle": "Ekoizpen Ekologikoa EZ-ATPn",
-        "sec3NoatpBase": "Oinarria: 1.004 Emakume Ez-ATP",
-        "sec3NoatpUnit": "jarduera ekologikoarekin (18 emakume)",
-        "sec3NoatpText": "Ez-ATPko 1.004 emakumeetatik: <strong>13k baino ez dute ziurtagiri ofiziala</strong> (%1,29), 2k zati batean (%0,20) eta 3k prozesuan (%0,30).",
-        "sec3NoatpNote": "<strong>Emakumeen pisua Ez-ATPn:</strong> 18 emakume horiek 63 ustiategi ekologiko komertzialen <strong>%28,6</strong> dira (45 gizon eta 18 emakume).",
+        "sec3AtpText": "Bizkaian, <strong>ATP 22 emakume profesionalek (%11,6)</strong> ekologikoan ekoizten dute, eta <strong>32 gizonek (%9,4)</strong>.",
+        "sec3AtpNote": "<strong>Emakumeen pisua ATP sektore ekologikoan:</strong> emakumeak <strong>ustiategi ekologiko profesional guztien %40,7</strong> dira (54 guztira: 32 gizon eta 22 emakume).",
         "sec4Tag": "EGITURA-ADIERAZLEA 4",
         "sec4Title": "Lurralde Banaketa LGEen arabera",
-        "sec4Desc": "<strong>Emakumeen guztizkoaren % eskualdeka</strong> Bizkaiko 6 LGEetan. Dibergentzia geografiko handia erakusten du talentu profesionalaren eta Ez-ATP merkataritza-ustiategien artean.",
+        "sec4Desc": "<strong>Emakumeen guztizkoaren ehunekoa eskualdeka</strong>, Bizkaiko 6 LGEetan (Landa Garapeneko Elkarteak). Alde nabarmenak daude ATP eta EZ-ATP emakumeen artean.",
         "sec4ChartTitle": "Eskualdeetako banaketa konparatua: Emakumeen % eskualde bakoitzean",
         "sec4ChartBadge": "Bizkaiko 6 Eskualdeak",
-        "sec5Tag": "EGITURA-ADIERAZLEA 5",
-        "sec5Title": "Egoera Juridikoa eta Titulartasun Ereduak",
-        "sec5Desc": "<strong>Forma juridikoaren % emakumeen guztizkoaren barruan</strong> azterketa. Profesionalizazioak elkartze-formulak nola sustatzen dituen erakusten du pertsona fisikoaren indibidualismoaren aurrean.",
-        "sec5AtpCardTitle": "Eredu Juridikoak ATPn",
-        "sec5AtpBase": "Oinarria: 190 Emakume ATP",
-        "sec5AtpUnit": "sozietate eta elkartze-formuletan (38 emakume)",
-        "sec5AtpText": "<strong>%80,0</strong> pertsona fisiko indibidualak dira, baina presentzia nabarmena dute <strong>Ondasun-erkidegoek (%9,47)</strong>, <strong>Sozietate Zibilek (%6,32)</strong> eta <strong>Titulartasun Partekatuak (%1,58)</strong>.",
-        "sec5NoatpCardTitle": "Eredu Juridikoak EZ-ATPn",
-        "sec5NoatpBase": "Oinarria: 1.004 Emakume Ez-ATP",
-        "sec5NoatpUnit": "pertsona fisiko indibiduala (956 emakume)",
-        "sec5NoatpText": "Pertsona fisiko isolatuaren nagusitasun ia osoa. Ondasun-erkidegoek apenas ordezkatzen duten %0,80 eta <strong>ez dago Titulartasun Partekatuan erregistratutako ustiategirik (%0,0)</strong>.",
-        "sec5InsightTitle": "Ondorio Analitikoa: Kolektibizazioa eta Lan Babesa",
-        "sec5InsightText": "Profesionalizazioa egituraketa juridikoaren eragile da. ATP segmentuan, <strong>5 emakumetik 1ek (%20)</strong> Ondasun-erkidegoak, Sozietate Zibilak edo Titulartasun Partekatua (35/2011 Legea) bezalako formulak hautatzen ditu; horrek finantza-arriskua murrizten du eta nekazaritza-Gizarte Segurantzako kotizazioak bermatzen ditu. Ez-ATP segmentuan, %95,2 pertsona fisiko tradizionalaren pean aritzen da, kotitulartasun formalaren sartze nulua izanik.",
-        "sec6Tag": "EGITURA-ADIERAZLEA 6",
+        "sec6Tag": "EGITURA-ADIERAZLEA 5",
         "sec6Title": "Adin Piramidea eta Belaunaldi Erreleboaren Alerta",
         "sec6Desc": "<strong>Batez besteko adinaren</strong> eta emakumeen banaketaren konparaketa tarte ofizialetan: 18-40 urte, 41-65 urte eta 65 urtetik gorakoak.",
         "sec6AtpCardTitle": "Emakume Profesionalen Demografia",
-        "sec6AtpBase": "Batez Besteko Adina: 53 urte",
-        "sec6AtpUnit": "batez besteko adina (Ez-ATP-ko 64 urteen aldean)",
-        "sec6NoatpCardTitle": "Merkataritza Emakumeen Demografia",
-        "sec6NoatpBase": "Batez Besteko Adina: 64 urte",
-        "sec6NoatpUnit": "batez besteko adina (uzteko arriskua)",
+        "sec6AtpBase": "Batez Besteko Adina: 53 urte (Oinarria: 190 Emakume ATP)",
+        "sec6AtpUnit": "batez besteko adina (EZ-ATPn, 64 urte)",
+        "sec6NoatpCardTitle": "EZ-ATP Emakumeen Demografia",
+        "sec6NoatpBase": "Batez Besteko Adina: 64 urte (Oinarria: 232 Emakume EZ-ATP ≥0,5 UTA)",
+        "sec6NoatpUnit": "batez besteko adina (jarduera uzteko arriskua)",
         "footerTitle": "Bizkaiko Foru Aldundia · Nekazaritza Saila",
         "footerSource": "Foru Txosten Tekniko eta Demografikoa genero ikuspegiarekin · Iturri ofiziala: Bizkaiko Foru Aldundia.",
         "footerAmaterra": "Elaborazio teknikoa, analisia eta bistaratzea Amaterrak garatua.",
         "sec1BarAtpTitle": "ATPko Azpisektoreak (Gizonak vs Emakumeak)",
-        "sec1BarNoatpTitle": "EZ-ATPko Azpisektoreak ≥0,5 LUA (Gizonak vs Emakumeak)",
+        "sec1BarNoatpTitle": "EZ-ATPko Azpisektoreak ≥0,5 UTA (Gizonak vs Emakumeak)",
         "sec2ChartAtpTitle": "Azalera-Estratuak ATPn (Gizonak vs Emakumeak)",
-        "sec2ChartNoatpTitle": "Azalera-Estratuak EZ-ATPn ≥0,5 LUA (Gizonak vs Emakumeak)",
+        "sec2ChartNoatpTitle": "Azalera-Estratuak EZ-ATPn ≥0,5 UTA (Gizonak vs Emakumeak)",
         "sec4ChartAtpTitle": "Lurralde-Banaketa ATPn (Gizonak vs Emakumeak)",
-        "sec4ChartNoatpTitle": "Lurralde-Banaketa EZ-ATPn ≥0,5 LUA (Gizonak vs Emakumeak)",
-        "thTotal": "Guztira",
-        "thParidad": "% Parekotasuna (E)",
-        "thPctS190": "% 190tik (E)",
-        "thPctS232": "% 232tik (E)",
+        "sec4ChartNoatpTitle": "Lurralde-Banaketa EZ-ATPn ≥0,5 UTA (Gizonak vs Emakumeak)",
         "thSubsector": "Azpisektorea",
         "thHombres": "Gizonak",
         "thMujeres": "Emakumeak",
         "thPctMujeresAtp": "% Emakumeak (190tik)",
         "thPctMujeresNoatp": "% Emakumeak (232tik)",
         "ageYoung": "Gazteak (18 - 40 urte)",
-        "ageMid": "Emakumeak (41 - 65 urte)",
+        "ageMid": "Adin ertainekoak (41 - 65 urte)",
         "ageOld": "65 urtetik gorakoak",
         "ageOldAlert": "⚠️ 65 urtetik gorakoak (Erretiratzea)",
         "hombresPrefix": "Gizonak",
-        "mujeresPrefix": "Emakumeak",
-        "chartAtpSeries": "Emakumeak ATP (% 190tik)",
-        "chartNoatpSeries": "Emakumeak EZ-ATP (% 1.004tik)"
+        "mujeresPrefix": "Emakumeak"
       }
     };
 
@@ -3050,7 +2930,7 @@
       "FLORICULTURA Y PLANTAS ORNAMENTALES AL AIRE LIBRE": "Lorezaintza eta landare apaingarriak aire zabalean",
       "EXPLOTACIONES ESPECIALIZADAS EN CEREALICULTURA (DISTINTA DE LA DE ARROZ), EN CULTIVO DE PLANTAS OLEAGINOSAS Y PROTEAGINOSAS": "Zerealak, koipetsuak eta proteaginosak",
       "CULTIVO DE SETAS": "Onddo eta perretxikoen laborantza",
-      "Muy pequeña: 0,5 - 5 ha": "Oso txikia: 0,5 - 5 ha",
+      "Muy pequeña: menos de 5 ha": "Oso txikia: 5 ha baino gutxiago",
       "Pequeña: 5–20 ha": "Txikia: 5–20 ha",
       "Mediana: 20–50 ha": "Ertaina: 20–50 ha",
       "Grande: > 50 ha": "Handia: > 50 ha",
@@ -3068,6 +2948,180 @@
       "Sociedad anónima": "Sozietate anonimoa (SA)",
       "Sociedad agraria de transformación": "Nekazaritzako Eraldaketa Sozietatea (NES)"
     };
+
+    // Textos fijos: el castellano vive en el HTML (data-i18n) y aquí está su versión en euskera
+    const BLOCKS_EU = {
+      "t001": "Oinarria: 190 E · 339 G",
+      "t002": "Oinarria: 232 E · 459 G",
+      "t003": "Haragitarako behiak (83 emakume)",
+      "t004": "Ahuntzak (emakumeak nagusi)",
+      "t005": "Txerriak eta frutagintza (parekotasuna)",
+      "t006": "Hegazti erruleak (ia parekotasuna)",
+      "t007": "Banaketa azpisektoreka",
+      "t008": "<strong>Behi-aziendaren nagusitasuna:</strong> haragitarako behiek (%43,7) eta esnetarakoek (%13,2) 190 emakume profesionalen <strong>%57</strong> biltzen dute.",
+      "t009": "Ekoizpen-espezializazioa",
+      "t010": "Behi-aziendan kontzentratuta",
+      "t011": "Gizonekin alderatuta, ATP emakumeen jarduera behi-aziendan kontzentratzen da gehiago. <strong>ATP emakumeen %57 behi-aziendako ustiategietan aritzen da</strong>: batez ere haragitarako behietan (<strong>%44</strong>) eta, neurri txikiagoan, esnetarakoetan (<strong>%13</strong>). Ondoren, berotegiko barazkiak datoz (<strong>%9</strong>).",
+      "t012": "ATP gizonen kasuan, behi-aziendak ere pisu handia du (%47), baina banaketa anitzagoa da: <strong>%33</strong> haragitarako behietan aritzen da, <strong>%14</strong> esnetarako behietan eta <strong>%19 berotegiko barazkietan</strong>.",
+      "t013": "<strong>Ondorioa:</strong> ATP emakumeen jarduera gehiago kontzentratzen da behi-aziendan; gizonen artean, berriz, banaketa anitzagoa da, eta berotegiko baratzezaintzak ere pisu nabarmena du.",
+      "t014": "Genero-ikuspegia",
+      "t015": "Banaketa generoaren arabera: emakumeak nagusi abere txikietan, eta parekotasuna",
+      "t016": "Azpisektore bakoitza titularren generoaren arabera nola banatzen den aztertuta, gehienetan gizonak gehiago dira. Hala ere, badira salbuespen argiak, emakumeak nagusi direnak edo oreka dagoenak:",
+      "t017": "%71 emakumeak",
+      "t018": "%50 / %50",
+      "t019": "%48 emakumeak",
+      "t020": "<strong>Ahuntz-ustiategiak:</strong> salbuespen nagusia; emakumeak proiektuen %71 dira, eta gizonak %29 (7 ustiategi guztira).",
+      "t021": "<strong>Txerriak eta frutagintza:</strong> parekotasuna; gizonak eta emakumeak titularren %50 dira bi kasuetan (2 eta 18 ustiategi, hurrenez hurren).",
+      "t022": "<strong>Hegazti erruleak:</strong> ia oreka osoa; proiektuen %48 emakumeenak dira, eta %52 gizonenak.",
+      "t023": "<strong>Ondorioa:</strong> datuen arabera, <strong>emakumeen presentzia erlatiboa handiagoa da abere txikiekin lotutako azpisektoreetan</strong>.",
+      "t024": "Haragitarako behiak (155 emakume)",
+      "t025": "Berotegiko barazkiak (19 emakume)",
+      "t026": "Ardiak (18 emakume)",
+      "t027": "Mahastizaintza (12 emakume)",
+      "t028": "<strong>Kontzentrazio handia:</strong> emakume titularren bi heren (%66,8 · 155 em.) haragitarako behietan kontzentratzen dira; urrunetik datoz berotegiko barazkiak (%8,2) eta ardiak (%7,8).",
+      "t029": "Ekoizpen-eredu nagusia",
+      "t030": "Haragitarako behietan kontzentratuta, genero bietan",
+      "t031": "Merkatu-helburuko EZ-ATP pertsonen artean (≥0,5 UTA), bai gizonak bai emakumeak <strong>hazkuntzara eta haragitara bideratutako behi-ustiategietan</strong> kontzentratzen dira batez ere: <strong>gizonen %63,4 eta emakumeen %66,8</strong>.",
+      "t032": "Haragitarako behietatik urrun, emakumeen artean <strong>berotegiko barazkiak (%8,2)</strong>, <strong>ardiak (%7,8)</strong> eta <strong>mahastizaintza (%5,2)</strong> nabarmentzen dira. Gizonen artean ere, haragitarako behien ondoren, ardiak (%7,0) eta berotegiko barazkiak (%5,9) dira aipagarrienak.",
+      "t033": "Gainerako azpisektoreek pisu txikiagoa dute, eta ez dute %5 gainditzen, ez emakumeen artean ez gizonen artean.",
+      "t034": "<strong>Ondorioa:</strong> haragitarako behiek titularren ia bi heren biltzen dituzte genero bietan, eta banaketa oso antzekoa da gizonen eta emakumeen artean.",
+      "t035": "Datu nagusiak",
+      "t036": "Datu nagusia",
+      "t037": "EZ-ATP <strong>emakumeen %66,8</strong> (155 titular) eta <strong>gizonen %63,4</strong> (≥0,5 UTA) <strong>hazkuntzarako eta haragitarako behietan</strong> kontzentratzen dira.",
+      "t038": "Bigarren datua",
+      "t039": "<strong>Berotegiko barazkiak (%8,2)</strong> eta <strong>ardiak (%7,8)</strong> dira emakumeen presentzia handiena duten hurrengo jarduerak.",
+      "t040": "Mahastizaintza",
+      "t041": "<strong>Mahastizaintza %5,2ra iristen da</strong> (12 emakume), balio erantsi komertzialera bideratutako dibertsifikazioa sendotuz.",
+      "t042": "<strong>ATP segmentuarekiko aldea:</strong> EZ-ATP emakumeen artean ia ez dago esnetarako behirik (%0,9); ATPn, aldiz, %13,2 dira. Berotegiko barazkiek, ordea, antzeko pisua dute bi taldeetan (%8,2 eta %9,0).",
+      "t043": "20 ha baino gutxiago (113 em.) vs %50,7 G",
+      "t044": "Oso txikia (5 ha baino gutxiago · 61 em.)",
+      "t045": "Txikia (5–20 ha · 52 em.) vs %17,4 G",
+      "t046": "Handia (> 50 ha · 27 em.) vs %24,2 G",
+      "t047": "Azalera-estratuak (ATP)",
+      "t048": "Tamainaren egitura",
+      "t049": "Banaketa tamainaren arabera eta genero-aldeak",
+      "t050": "Ustiategien azaleraren araberako banaketak aldeak erakusten ditu ATP emakumeen eta gizonen artean. Emakumeen erdiak baino gehiagok (<strong>%59</strong>) 20 hektarea baino gutxiagoko ustiategiak kudeatzen ditu: <strong>%32k</strong> 5 hektarea baino gutxiagokoak, eta <strong>%27k</strong> 5 eta 20 hektarea artekoak.",
+      "t051": "ATP gizonen %51 ere 20 hektarea baino gutxiagoko ustiategietan dago, baina banaketa desberdina da: <strong>%33k</strong> 5 hektarea baino gutxiago kudeatzen ditu, eta <strong>%17k</strong> 5 eta 20 hektarea artean.",
+      "t052": "Arrakala lursail handietan",
+      "t053": "20 hektareatik gorako ustiategiak",
+      "t054": "20 hektareatik gora, ustiategien pisu erlatiboa handiagoa da gizonen artean: <strong>gizonen ustiategien %49 dira, eta emakumeen %41</strong>.",
+      "t055": "Aldea bereziki nabarmena da <strong>50 hektareatik gorako</strong> ustiategietan: <strong>gizonen artean %24 dira, eta emakumeen artean %14</strong>.",
+      "t056": "<strong>Ondorioa:</strong> ATP emakumeak gehiago kontzentratzen dira 20 hektarea baino gutxiagoko ustiategietan; gizonen artean, berriz, pisu handiagoa dute ustiategi handiek (>50 ha).",
+      "t057": "Oso txikia (5 ha baino gutxiago · 96 em.) vs %29,2 G",
+      "t058": "Txikia (5–20 ha · 85 em.) vs %41,6 G",
+      "t059": "Ertaina (20–50 ha · 45 em.) vs %23,1 G",
+      "t060": "Handia (> 50 ha · 6 em.) vs %6,1 G",
+      "t061": "Azalera-estratuak (EZ-ATP)",
+      "t062": "Tamainaren egitura",
+      "t063": "Ustiategi txikiak, are txikiagoak emakumeen artean",
+      "t064": "EZ-ATP ustiategi gehienek 20 hektarea baino gutxiago dituzte, baina emakumeenak txikiagoak dira: <strong>emakumeen %41ek 5 hektarea baino gutxiago kudeatzen ditu, eta gizonen %29k</strong>.",
+      "t065": "5 eta 20 ha arteko ustiategiak <strong>gizonen %42k eta emakumeen %37k</strong> dituzte; 20 eta 50 ha artekoak, berriz, <strong>%23k eta %19k</strong>, hurrenez hurren.",
+      "t066": "50 hektareatik gorako ustiategiak gutxi dira: <strong>%6 gizonen artean eta %3 emakumeen artean</strong>.",
+      "t067": "<strong>Ondorioa:</strong> EZ-ATP 5 emakumetik 2 ez dira 5 hektareara iristen, eta 10etik ia 8k (%78) 20 hektarea baino gutxiago dituzte.",
+      "t068": "ATP emakumeen eko-tasa · 190etik 22",
+      "t069": "Ekologikoan ekoizten dute · Emakumeak vs Gizonak",
+      "t070": "Emakumeen kuota · ATP 54 ekologikotik 22",
+      "t071": "ATP ekologikoak guztira · 22 em. eta 32 giz.",
+      "t072": "1. Ekoizpen-joera generoaren arabera",
+      "t073": "Ekoizpen ekologikoaren tasa handiagoa emakumeetan",
+      "t074": "<strong>ATP emakumeen %12k ekologikoan ekoizten du</strong>, eta <strong>gizonen %9k</strong>.",
+      "t075": "Datu horrek erakusten du emakume profesionalen profilean lehentasuna dutela balio erantsi handiko ereduek, ingurumenarekiko errespetuak eta merkaturatze-zirkuitu laburrek.",
+      "t076": "2. Ordezkaritza sektorean",
+      "t077": "Emakumeen kuota ekoizpen ekologikoan",
+      "t078": "Emakumeak <strong>ustiategi ekologiko profesional guztien %40,7</strong> dira (54 guztira: 32 gizon eta 22 emakume).",
+      "t079": "Parte-hartze nabarmen horrek Bizkaiko emakume titular profesionalak jasangarritasunaren eta praktika agroekologikoen abangoardian kokatzen ditu.",
+      "t080": "Enkarterrialde ATP · Emakumeen kontzentrazio handiena (78 titular)",
+      "t081": "Jata Ondo EZ-ATP · EZ-ATP emakumeen eskualde nagusia (59 titular)",
+      "t082": "Urremendi · ATP emakumeen proportzio handiena (19 em. eta 24 giz.)",
+      "t083": "Enkarterrialde · ATP emakumeen bigarren proportzio handiena (78 em. eta 107 giz.)",
+      "t084": "Lurralde-banaketa eta osaera",
+      "t085": "Oinarria: 190 emakume ATP",
+      "t086": "EZ-ATP lurralde-banaketa",
+      "t087": "Lurralde-banaketa adinaren arabera",
+      "t088": "Lurralde-banaketa",
+      "t089": "Enkarterrialden kontzentratuta, Jata Ondorekiko aldearekin",
+      "t090": "Lurralde-banaketak aldeak erakusten ditu ATP emakumeen eta gizonen artean. <strong>Enkarterrialdek biltzen du ATP emakumeen proportzio handiena, %41</strong>; gizonen artean, %32. <strong>Urremendin</strong> ere emakumeen presentzia erlatiboa handiagoa da: emakumeen %10 eta gizonen %7 daude bertan.",
+      "t091": "<strong>Jata Ondon</strong>, aldiz, gizonen pisu erlatiboa handiagoa da: ATP gizonen %26 daude bertan, eta emakumeen %16. Urkiolan ere aldea gizonen aldekoa da (%15 eta %12). Gorbeialden eta Lea-Artibain banaketa ia berdina da genero bietan: %13-14 eta %7 inguru, hurrenez hurren.",
+      "t092": "Oro har, ATP emakumeak gehiago kontzentratzen dira Enkarterrialden eta Urremendin; gizonek, berriz, pisu erlatibo handiagoa dute Jata Ondon eta Urkiolan.",
+      "t093": "<strong>Datu nabarmena:</strong> <strong>ATP emakumeen %41 Enkarterrialden kontzentratzen da</strong>, eta gizonen %32. Aldiz, <strong>Jata Ondok ATP gizonen %26 biltzen du</strong>, eta emakumeen %16.",
+      "t094": "Generoaren araberako osaera eskualdeka",
+      "t095": "Generoaren araberako osaera",
+      "t096": "Emakumeen ordezkaritza eskualdez eskualde",
+      "t097": "Generoaren araberako osaerak erakusten du gizonak gehiengoa direla eskualde guztietan, baina emakumeen eta gizonen pisu erlatiboa aldatu egiten da lurraldearen arabera.",
+      "t098": "<strong>Urremendi eta Enkarterrialde dira emakumeen presentzia erlatibo handiena duten eskualdeak: %44 eta %42</strong>, hurrenez hurren. Gorbeialden emakumeak %37 dira, eta Lea-Artibain %35.",
+      "t099": "Batez bestekoaren (%36 emakumeak) azpitik, nabarmen, <strong>Urkiola (%30) eta Jata Ondo (%26)</strong> daude. Azken horretan dago gizonen eta emakumeen arteko alderik handiena: %74 gizonak eta %26 emakumeak.",
+      "t100": "<strong>Datu nabarmena:</strong> emakumeak <strong>ATP pertsonen %44 dira Urremendin eta %42 Enkarterrialden</strong>. Aldiz, <strong>Jata Ondon emakumeak %26 dira</strong>, eta gizonak %74.",
+      "t101": "Enkarterrialde nagusi adin ertainekoetan eta gazteetan",
+      "t102": "Emakumeen lurralde-banaketa aldatu egiten da adin-tartearen arabera. <strong>18 eta 40 urte arteko emakumeen artean, Enkarterrialdek du ehuneko handiena (%36)</strong>; ondoren datoz Urkiola (%21), Jata Ondo eta Urremendi (%15 bakoitzak), Gorbeialde (%9) eta Lea-Artibai (%3).",
+      "t103": "<strong>41 eta 65 urte arteko taldean ere, Enkarterrialdek biltzen du emakumeen proportzio handiena, %44</strong>, gainerako eskualdeen oso gainetik. Ondoren datoz Gorbeialde (%15), Jata Ondo (%14) eta, ehuneko txikiagoekin, Urkiola (%11), Urremendi (%9) eta Lea-Artibai (%7).",
+      "t104": "<strong>65 urtetik gorako emakumeen artean eredua aldatu egiten da neurri batean: Jata Ondok du ehuneko handiena (%37)</strong>; ondoren datoz Enkarterrialde (%26) eta Lea-Artibai (%16). Gorbeialde eta Urremendi %11 dira bakoitza, eta Urkiolan ez dago emakumerik tarte horretan (%0).",
+      "t105": "<strong>Datu nabarmena:</strong> Enkarterrialdek <strong>41–65 urteko emakumeen %44 eta 18–40 urtekoen %36</strong> biltzen ditu. 65 urtetik gorakoen artean, <strong>Jata Ondok %37 biltzen du</strong>, eta Enkarterrialdek %26.",
+      "t106": "Oinarria: 232 emakume EZ-ATP (≥0,5 UTA)",
+      "t107": "Jata Ondok eta Enkarterrialdek kolektiboaren ia erdia biltzen dute",
+      "t108": "Eskualde nagusia aldatu egiten da generoaren arabera. <strong>Jata Ondok emakumeen %25 eta gizonen %21 biltzen ditu</strong>; <strong>Enkarterrialdek, berriz, gizonen %28 eta emakumeen %19</strong>.",
+      "t109": "<strong>Urremendin</strong>, emakumeen pisu erlatiboa gizonena baino zertxobait handiagoa da (%17 eta %14). Gorbeialden (%15 eta %15), Urkiolan (%13 eta %12) eta Lea-Artibain (%9 eta %8), emakumeen eta gizonen ehunekoak oso antzekoak dira.",
+      "t110": "<strong>Datu nagusia:</strong> <strong>Jata Ondok EZ-ATP emakumeen %25 biltzen du</strong> (59 emakume), Bizkaiko eskualde guztien artean ehuneko handiena.",
+      "t111": "Ordezkaritza handiena Jata Ondon eta Urremendin",
+      "t112": "Eskualde guztietan, gizonek emakumeek baino pisu handiagoa dute merkatu-helburuko EZ-ATP kolektiboan.",
+      "t113": "<strong>Jata Ondok eta Urremendik dute emakumeen proportzio erlatibo handiena, %38 biek</strong>; ondoren datoz Lea-Artibai (%37) eta Urkiola (%36).",
+      "t114": "Beste muturrean, <strong>Enkarterrialdek (%25) eta Gorbeialdek (%32)</strong> dute emakumeen proportzio txikiena.",
+      "t115": "<strong>EZ-ATP lurralde-ondorioa:</strong> emakumeen proportzioa %36 eta %38 artekoa da sei eskualdeetatik lautan, eta %25era jaisten da Enkarterrialden; hain zuzen ere, ATP emakume gehien biltzen dituen eskualdean.",
+      "t116": "Batez besteko adinaren aldea · +11 urte EZ-ATPn",
+      "t117": "41-65 urteko ATP emakumeak (138 titular)",
+      "t118": "Enkarterrialde · 41–65 urteko ATP emakumeen %44,2 biltzen du",
+      "t119": "Urkiola · Bertako ATP emakumeen %31,8k 18–40 urte ditu (22tik 7)",
+      "t120": "<strong>Piramide jasangarria:</strong> <strong>jardunean dauden emakume profesionalen %86,3k 65 urte baino gutxiago ditu</strong>; gehienak esperientzia produktibo handieneko eta finkapen teknikoko etapan daude.",
+      "t121": "ATP egitura demografikoa",
+      "t122": "Adin ertainean kontzentratuta, eta erreleboaren dinamika",
+      "t123": "Adinaren araberako banaketak antzeko egitura erakusten du ATP gizonen eta emakumeen artean, <strong>41 eta 65 urte arteko tartean kontzentratuta. Talde hori ATP gizonen %69 eta emakumeen %73 da</strong>.",
+      "t124": "<strong>18 eta 40 urte arteko taldean, gizonek pisu erlatibo handiagoa dute: %24, eta emakumeek %17</strong>. Alderantziz gertatzen da 65 urtetik gorakoen taldean: <strong>emakumeak %10 dira, eta gizonak %7</strong>.",
+      "t125": "Gizonen presentzia erlatiboa handiagoa da tarte gazteenean, eta emakumeena adin handieneko tartean.",
+      "t126": "<strong>Datu nagusia:</strong> <strong>ATP emakumeen %72,6 41 eta 65 urte artean dago</strong> (138 titular), eta Bizkaiko nekazaritza profesionalaren muin produktiboa osatzen dute.",
+      "t127": "<strong style=\"color: #DC2626;\">Alerta demografikoa:</strong> <strong>119 emakumek (%51,3) 65 urte baino gehiago dituzte</strong> (gizonen artean, %27,0). Emakumeen EZ-ATP ustiategien (≥0,5 UTA) erdiak baino gehiago hamarkada honetan desagertzeko arriskuan daude, erretiroagatik eta errelebo antolaturik gabe.",
+      "t128": "EZ-ATP banaketa adinaren arabera",
+      "t129": "Egitura zahartua eta gazte falta",
+      "t130": "Adinaren araberako banaketak erakusten du <strong>EZ-ATP emakumeen egitura gizonena baino nabarmen zahartuagoa dela</strong>. Emakumeen artean (≥0,5 UTA), erdiak baino gehiago <strong>65 urtetik gorakoen tartean daude (%51,3 · 119 titular)</strong>; gizonen artean, <strong>%27,0 (124 titular)</strong>.",
+      "t131": "41 eta 65 urte arteko taldean, gizonen pisu erlatiboa handiagoa da: <strong>%59,5 (273 titular); emakumeena, %41,4 (96 titular)</strong>. Tarte gaztean (18-40 urte), <strong>gizonak %13,5 dira (62 titular), eta emakumeak %7,3 (17 titular)</strong>.",
+      "t132": "<strong>Datu nabarmena:</strong> <strong>EZ-ATP emakumeen %51,3k 65 urte baino gehiago ditu</strong> (gizonen %27,0k), eta <strong>%7,3k baino ez ditu 18 eta 40 urte artean</strong> (17 emakume Bizkaia osoan).",
+      "t133": "%43,7",
+      "t134": "%71",
+      "t135": "%48",
+      "t136": "%66,8",
+      "t137": "%8,2",
+      "t138": "%7,8",
+      "t139": "%5,2",
+      "t140": "%59,5",
+      "t141": "%32,1",
+      "t142": "%27,4",
+      "t143": "%14,2",
+      "t144": "%41,4",
+      "t145": "%36,6",
+      "t146": "%19,4",
+      "t147": "%2,6",
+      "t148": "%11,6",
+      "t149": "%12 vs %9",
+      "t150": "%40,7",
+      "t151": "54 proiektu",
+      "t152": "%11,6",
+      "t153": "%41,1",
+      "t154": "%25,4",
+      "t155": "%44,2",
+      "t156": "%42,2",
+      "t157": "%72,6",
+      "t158": "%44,2",
+      "t159": "%31,8",
+      "t160": "53 urte",
+      "t161": "64 urte",
+      "tNo": "EZ-ATP"
+    };
+    const BLOCKS_ES = {};
+
+    // Porcentaje con un decimal y la convención de cada idioma: 43,7% / %43,7
+    const pctTxt = v => {
+      const n = Number(v).toFixed(1).replace('.', ',');
+      return CURRENT_LANG === 'eu' ? `%${n}` : `${n}%`;
+    };
+    const pctAxis = v => CURRENT_LANG === 'eu' ? `%${v}` : `${v}%`;
 
     let CURRENT_LANG = 'es';
     let chartSubsectoresDonutATPInstance = null;
@@ -3118,6 +3172,13 @@
     // Comprehensive Bilingual Switcher
     function setLang(lang) {
       CURRENT_LANG = lang;
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (!(key in BLOCKS_ES)) BLOCKS_ES[key] = el.innerHTML;
+        el.innerHTML = lang === 'eu' ? BLOCKS_EU[key] : BLOCKS_ES[key];
+      });
 
       const setElText = (id, text) => {
         const el = document.getElementById(id);
@@ -3285,7 +3346,7 @@
             <div class="segment-item">
               <div class="segment-item-top">
                 <span class="segment-item-name">${translateName(s.nombre)}</span>
-                <span class="segment-item-pct noatp-pct">${pct232}% <span style="font-size:11px;font-weight:500;color:var(--slate-500);">(${s.m} ${mLabel})</span></span>
+                <span class="segment-item-pct noatp-pct">${pctTxt(pct232)} <span style="font-size:11px;font-weight:500;color:var(--slate-500);">(${s.m} ${mLabel})</span></span>
               </div>
               <div class="segment-item-sub">${t.hombresPrefix}: ${s.h} | ${t.mujeresPrefix}: ${s.m}</div>
               <div class="progress-bar-bg"><div class="progress-bar-fill progress-noatp" style="width: ${pct232}%;"></div></div>
@@ -3310,7 +3371,7 @@
           <div class="segment-item">
             <div class="segment-item-top">
               <span class="segment-item-name">${translateName(s.estrato)}</span>
-              <span class="segment-item-pct atp-pct">${s.pct_m_de_190}% <span style="font-size:11px;font-weight:500;color:var(--slate-500);">(${s.m} ${mLabel})</span></span>
+              <span class="segment-item-pct atp-pct">${pctTxt(s.pct_m_de_190)} <span style="font-size:11px;font-weight:500;color:var(--slate-500);">(${s.m} ${mLabel})</span></span>
             </div>
             <div class="segment-item-sub">${t.hombresPrefix}: ${s.h} | ${t.mujeresPrefix}: ${s.m}</div>
             <div class="progress-bar-bg"><div class="progress-bar-fill progress-atp" style="width: ${s.pct_m_de_190}%;"></div></div>
@@ -3323,10 +3384,10 @@
           <div class="segment-item">
             <div class="segment-item-top">
               <span class="segment-item-name">${translateName(s.estrato)}</span>
-              <span class="segment-item-pct noatp-pct">${s.pct_m_de_1004}% <span style="font-size:11px;font-weight:500;color:var(--slate-500);">(${s.m} ${mLabel})</span></span>
+              <span class="segment-item-pct noatp-pct">${pctTxt(s.pct_m_de_232)} <span style="font-size:11px;font-weight:500;color:var(--slate-500);">(${s.m} ${mLabel})</span></span>
             </div>
             <div class="segment-item-sub">${t.hombresPrefix}: ${s.h} | ${t.mujeresPrefix}: ${s.m}</div>
-            <div class="progress-bar-bg"><div class="progress-bar-fill progress-noatp" style="width: ${s.pct_m_de_1004}%;"></div></div>
+            <div class="progress-bar-bg"><div class="progress-bar-fill progress-noatp" style="width: ${s.pct_m_de_232}%;"></div></div>
           </div>
         `;
       });
@@ -3342,18 +3403,18 @@
         atpList.innerHTML = `
           <div class="segment-item">
             <div class="segment-item-top">
-              <span class="segment-item-name">${CURRENT_LANG === 'eu' ? 'Ziurtagiri Ekologiko Ofiziala' : 'Certificado Ecológico Oficial'}</span>
-              <span class="segment-item-pct atp-pct">11,58% <span style="font-size:11px;font-weight:500;color:var(--slate-500);">(22 ${mLabel})</span></span>
+              <span class="segment-item-name">${CURRENT_LANG === 'eu' ? 'Ekoizpen ekologikoa' : 'Producción ecológica'}</span>
+              <span class="segment-item-pct atp-pct">${pctTxt(11.6)} <span style="font-size:11px;font-weight:500;color:var(--slate-500);">(22 ${mLabel})</span></span>
             </div>
-            <div class="segment-item-sub">${t.hombresPrefix} ATP: 32 (9,44%) | ${t.mujeresPrefix} ATP: 22 (11,58%)</div>
+            <div class="segment-item-sub">${t.hombresPrefix} ATP: 32 (${pctTxt(9.4)}) | ${t.mujeresPrefix} ATP: 22 (${pctTxt(11.6)})</div>
             <div class="progress-bar-bg"><div class="progress-bar-fill progress-atp" style="width: 11.58%;"></div></div>
           </div>
           <div class="segment-item" style="background: #F0FDF4; border: 1px solid #BBF7D0; margin-top: 10px;">
             <div class="segment-item-top">
               <span class="segment-item-name" style="font-weight:700; color: #166534;">${CURRENT_LANG === 'eu' ? 'Emakumeen Pisua Ekoizpen Ekologikoan Guztira' : 'Cuota Femenina en la Producción Ecológica Profesional'}</span>
-              <span class="segment-item-pct atp-pct" style="color: #047857;">40,74% <span style="font-size:11px;font-weight:600;color:#15803D;">(22 / 54)</span></span>
+              <span class="segment-item-pct atp-pct" style="color: #047857;">${pctTxt(40.7)} <span style="font-size:11px;font-weight:600;color:#15803D;">(22 / 54)</span></span>
             </div>
-            <div class="segment-item-sub" style="color: #15803D;">${CURRENT_LANG === 'eu' ? '54 ustiategi ekologiko guztira Bizkaian (32 gizon eta 22 emakume)' : '54 explotaciones ecológicas profesionales en Bizkaia (32 hombres y 22 mujeres)'}</div>
+            <div class="segment-item-sub" style="color: #15803D;">${CURRENT_LANG === 'eu' ? 'ATP 54 ustiategi ekologiko guztira Bizkaian (32 gizon eta 22 emakume)' : '54 explotaciones ecológicas profesionales en Bizkaia (32 hombres y 22 mujeres)'}</div>
             <div class="progress-bar-bg"><div class="progress-bar-fill progress-atp" style="width: 40.74%;"></div></div>
           </div>
         `;
@@ -3375,7 +3436,7 @@
           atp_pct: cAtp.pct_m_de_190,
           noatp_m: cNoatp.m || 0,
           noatp_h: cNoatp.h || 0,
-          noatp_pct: cNoatp.pct_m_de_1004 || 0
+          noatp_pct: cNoatp.pct_m_de_232 || 0
         };
       });
 
@@ -3386,11 +3447,11 @@
             <div class="comarca-badge-row">
               <div class="comarca-mini-metric comarca-mini-atp">
                 <span>ATP (190 ${mLabel}):</span>
-                <span>${c.atp_pct}% (${c.atp_m})</span>
+                <span>${pctTxt(c.atp_pct)} (${c.atp_m})</span>
               </div>
               <div class="comarca-mini-metric comarca-mini-noatp">
-                <span>EZ-ATP (232 ${mLabel}):</span>
-                <span>${c.noatp_pct}% (${c.noatp_m})</span>
+                <span>${CURRENT_LANG === 'eu' ? 'EZ-ATP' : 'NO ATP'} (232 ${mLabel}):</span>
+                <span>${pctTxt(c.noatp_pct)} (${c.noatp_m})</span>
               </div>
             </div>
           </div>
@@ -3415,7 +3476,7 @@
       noatpList.innerHTML = '';
 
       const atpSorted = [...DATA_EXCEL.ATP.forma_juridica].sort((a,b) => b.pct_m_de_190 - a.pct_m_de_190);
-      const noatpSorted = [...DATA_EXCEL.No_ATP.forma_juridica].sort((a,b) => b.pct_m_de_1004 - a.pct_m_de_1004);
+      const noatpSorted = [...DATA_EXCEL.No_ATP.forma_juridica].sort((a,b) => b.pct_m_de_232 - a.pct_m_de_232);
 
       atpSorted.forEach(j => {
         if (j.m > 0 || j.pct_m_de_190 > 0) {
@@ -3433,15 +3494,15 @@
       });
 
       noatpSorted.forEach(j => {
-        if (j.m > 0 || j.pct_m_de_1004 > 0) {
+        if (j.m > 0 || j.pct_m_de_232 > 0) {
           noatpList.innerHTML += `
             <div class="segment-item">
               <div class="segment-item-top">
                 <span class="segment-item-name">${translateName(j.forma)}</span>
-                <span class="segment-item-pct noatp-pct">${j.pct_m_de_1004}% <span style="font-size:11px;font-weight:500;color:var(--slate-500);">(${j.m} ${mLabel})</span></span>
+                <span class="segment-item-pct noatp-pct">${j.pct_m_de_232}% <span style="font-size:11px;font-weight:500;color:var(--slate-500);">(${j.m} ${mLabel})</span></span>
               </div>
               <div class="segment-item-sub">${t.hombresPrefix}: ${j.h} | ${t.mujeresPrefix}: ${j.m}</div>
-              <div class="progress-bar-bg"><div class="progress-bar-fill progress-noatp" style="width: ${j.pct_m_de_1004}%;"></div></div>
+              <div class="progress-bar-bg"><div class="progress-bar-fill progress-noatp" style="width: ${j.pct_m_de_232}%;"></div></div>
             </div>
           `;
         }
@@ -3459,25 +3520,25 @@
         <div class="segment-item">
           <div class="segment-item-top">
             <span class="segment-item-name">${t.ageYoung}</span>
-            <span class="segment-item-pct atp-pct">17,37% <span style="font-size:11px;font-weight:500;color:var(--slate-500);">(33 ${mLabel})</span></span>
+            <span class="segment-item-pct atp-pct">${pctTxt(17.4)} <span style="font-size:11px;font-weight:500;color:var(--slate-500);">(33 ${mLabel})</span></span>
           </div>
-          <div class="segment-item-sub">${t.hombresPrefix} ATP: 80 (24,24%)</div>
+          <div class="segment-item-sub">${t.hombresPrefix} ATP: ${pctTxt(24.2)}</div>
           <div class="progress-bar-bg"><div class="progress-bar-fill progress-atp" style="width: 17.37%;"></div></div>
         </div>
         <div class="segment-item">
           <div class="segment-item-top">
             <span class="segment-item-name">${t.ageMid}</span>
-            <span class="segment-item-pct atp-pct">72,63% <span style="font-size:11px;font-weight:500;color:var(--slate-500);">(138 ${mLabel})</span></span>
+            <span class="segment-item-pct atp-pct">${pctTxt(72.6)} <span style="font-size:11px;font-weight:500;color:var(--slate-500);">(138 ${mLabel})</span></span>
           </div>
-          <div class="segment-item-sub">${t.hombresPrefix} ATP: 227 (68,79%)</div>
+          <div class="segment-item-sub">${t.hombresPrefix} ATP: ${pctTxt(68.8)}</div>
           <div class="progress-bar-bg"><div class="progress-bar-fill progress-atp" style="width: 72.63%;"></div></div>
         </div>
         <div class="segment-item">
           <div class="segment-item-top">
             <span class="segment-item-name">${t.ageOld}</span>
-            <span class="segment-item-pct atp-pct">10,00% <span style="font-size:11px;font-weight:500;color:var(--slate-500);">(19 ${mLabel})</span></span>
+            <span class="segment-item-pct atp-pct">${pctTxt(10.0)} <span style="font-size:11px;font-weight:500;color:var(--slate-500);">(19 ${mLabel})</span></span>
           </div>
-          <div class="segment-item-sub">${t.hombresPrefix} ATP: 23 (6,97%)</div>
+          <div class="segment-item-sub">${t.hombresPrefix} ATP: ${pctTxt(7.0)}</div>
           <div class="progress-bar-bg"><div class="progress-bar-fill progress-atp" style="width: 10.00%;"></div></div>
         </div>
       `;
@@ -3488,25 +3549,25 @@
         <div class="segment-item">
           <div class="segment-item-top">
             <span class="segment-item-name">${t.ageYoung}</span>
-            <span class="segment-item-pct noatp-pct">7,33% <span style="font-size:11px;font-weight:500;color:var(--slate-500);">(17 ${mLabel})</span></span>
+            <span class="segment-item-pct noatp-pct">${pctTxt(7.3)} <span style="font-size:11px;font-weight:500;color:var(--slate-500);">(17 ${mLabel})</span></span>
           </div>
-          <div class="segment-item-sub">${t.hombresPrefix} ${noAtpLabel}: 62 (13,51%)</div>
+          <div class="segment-item-sub">${t.hombresPrefix} ${noAtpLabel}: 62 (${pctTxt(13.5)})</div>
           <div class="progress-bar-bg"><div class="progress-bar-fill progress-noatp" style="width: 7.33%;"></div></div>
         </div>
         <div class="segment-item">
           <div class="segment-item-top">
             <span class="segment-item-name">${t.ageMid}</span>
-            <span class="segment-item-pct noatp-pct">41,38% <span style="font-size:11px;font-weight:500;color:var(--slate-500);">(96 ${mLabel})</span></span>
+            <span class="segment-item-pct noatp-pct">${pctTxt(41.4)} <span style="font-size:11px;font-weight:500;color:var(--slate-500);">(96 ${mLabel})</span></span>
           </div>
-          <div class="segment-item-sub">${t.hombresPrefix} ${noAtpLabel}: 273 (59,48%)</div>
+          <div class="segment-item-sub">${t.hombresPrefix} ${noAtpLabel}: 273 (${pctTxt(59.5)})</div>
           <div class="progress-bar-bg"><div class="progress-bar-fill progress-noatp" style="width: 41.38%;"></div></div>
         </div>
         <div class="segment-item" style="border-color: #FECACA; background: #FEF2F2;">
           <div class="segment-item-top">
             <span class="segment-item-name" style="color: #991B1B;">${t.ageOldAlert}</span>
-            <span class="segment-item-pct" style="color: #DC2626;">51,29% <span style="font-size:11px;font-weight:500;color:#991B1B;">(119 ${mLabel})</span></span>
+            <span class="segment-item-pct" style="color: #DC2626;">${pctTxt(51.3)} <span style="font-size:11px;font-weight:500;color:#991B1B;">(119 ${mLabel})</span></span>
           </div>
-          <div class="segment-item-sub">${t.hombresPrefix} ${noAtpLabel}: 124 (27,02%)</div>
+          <div class="segment-item-sub">${t.hombresPrefix} ${noAtpLabel}: 124 (${pctTxt(27.0)})</div>
           <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 51.29%; background: #DC2626;"></div></div>
         </div>
       `;
@@ -3515,12 +3576,12 @@
     // 7. CHART.JS INITIALIZATION & MULTILINGUAL UPDATE
     const chartLabelsEs = {
       subsectores: ['Bovinos Cría y Carne', 'Bovinos Leche', 'Hortalizas Invernadero', 'Aves Ponedoras', 'Ovinos', 'Hortalizas Aire Libre', 'Frutícolas', 'Viticultura'],
-      superficie: ['Muy pequeña (0,5 - 5 ha)', 'Pequeña (5 - 20 ha)', 'Mediana (20 - 50 ha)', 'Grande (> 50 ha)']
+      superficie: ['Muy pequeña (< 5 ha)', 'Pequeña (5 - 20 ha)', 'Mediana (20 - 50 ha)', 'Grande (> 50 ha)']
     };
 
     const chartLabelsEu = {
       subsectores: ['Haragitarako Behiak', 'Esnetarako Behiak', 'Berotegiko Barazkiak', 'Hegazti Erruleak', 'Ardiak', 'Aire Zabaleko Barazkiak', 'Frutazaintza', 'Mahastizaintza'],
-      superficie: ['Oso txikia (0,5 - 5 ha)', 'Txikia (5 - 20 ha)', 'Ertaina (20 - 50 ha)', 'Handia (> 50 ha)']
+      superficie: ['Oso txikia (< 5 ha)', 'Txikia (5 - 20 ha)', 'Ertaina (20 - 50 ha)', 'Handia (> 50 ha)']
     };
 
     const donutAtpLabelsEs = ['Bovino Carne', 'Bovino Leche', 'Huerta Invernadero', 'Aves Ponedoras', 'Ovinos', 'Huerta Aire Libre', 'Frutícolas', 'Viticultura', 'Otros'];
@@ -3551,13 +3612,13 @@
             datasets: [
               {
                 label: t.hombresPrefix,
-                data: [33.33, 13.86, 18.88, 3.54, 7.08, 5.01, 2.65, 4.13],
+                data: [33.3, 13.9, 18.9, 3.5, 7.1, 5.0, 2.7, 4.1],
                 backgroundColor: '#334155',
                 borderRadius: 4
               },
               {
                 label: t.mujeresPrefix,
-                data: [43.68, 13.16, 8.95, 5.79, 4.74, 4.74, 4.74, 3.68],
+                data: [43.7, 13.2, 9.0, 5.8, 4.7, 4.7, 4.7, 3.7],
                 backgroundColor: '#059669',
                 borderRadius: 4
               }
@@ -3569,10 +3630,10 @@
             maintainAspectRatio: false,
             plugins: {
               legend: { position: 'top', labels: { font: { weight: 600, size: 11 } } },
-              tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.raw}%` } }
+              tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${pctTxt(ctx.raw)}` } }
             },
             scales: {
-              x: { beginAtZero: true, ticks: { callback: val => val + '%' }, grid: { color: '#E2E8F0' } },
+              x: { beginAtZero: true, ticks: { callback: pctAxis }, grid: { color: '#E2E8F0' } },
               y: { grid: { display: false }, ticks: { font: { weight: 600, size: 10.5 } } }
             }
           }
@@ -3589,13 +3650,13 @@
             datasets: [
               {
                 label: t.hombresPrefix,
-                data: [63.40, 5.88, 6.97, 4.58, 4.36, 4.58, 1.96, 1.96],
+                data: [63.4, 5.9, 7.0, 4.6, 4.4, 4.6, 2.0, 2.0],
                 backgroundColor: '#475569',
                 borderRadius: 4
               },
               {
                 label: t.mujeresPrefix,
-                data: [66.81, 8.19, 7.76, 5.17, 2.59, 2.16, 1.72, 1.29],
+                data: [66.8, 8.2, 7.8, 5.2, 2.6, 2.2, 1.7, 1.3],
                 backgroundColor: '#D97706',
                 borderRadius: 4
               }
@@ -3607,10 +3668,10 @@
             maintainAspectRatio: false,
             plugins: {
               legend: { position: 'top', labels: { font: { weight: 600, size: 11 } } },
-              tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.raw}%` } }
+              tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${pctTxt(ctx.raw)}` } }
             },
             scales: {
-              x: { beginAtZero: true, ticks: { callback: val => val + '%' }, grid: { color: '#E2E8F0' } },
+              x: { beginAtZero: true, ticks: { callback: pctAxis }, grid: { color: '#E2E8F0' } },
               y: { grid: { display: false }, ticks: { font: { weight: 600, size: 10.5 } } }
             }
           }
@@ -3625,7 +3686,7 @@
           data: {
             labels: CURRENT_LANG === 'eu' ? donutAtpLabelsEu : donutAtpLabelsEs,
             datasets: [{
-              data: [43.68, 13.16, 8.95, 5.79, 4.74, 4.74, 4.74, 3.68, 10.52],
+              data: [43.7, 13.2, 9.0, 5.8, 4.7, 4.7, 4.7, 3.7, 10.5],
               backgroundColor: [
                 '#047857', '#059669', '#10B981', '#34D399', 
                 '#6EE7B7', '#A7F3D0', '#3B82F6', '#8B5CF6', '#94A3B8'
@@ -3642,7 +3703,7 @@
                 position: 'right',
                 labels: { boxWidth: 10, font: { size: 10, weight: 600 }, padding: 5 }
               },
-              tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.raw}%` } }
+              tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${pctTxt(ctx.raw)}` } }
             },
             cutout: '58%'
           }
@@ -3657,7 +3718,7 @@
           data: {
             labels: CURRENT_LANG === 'eu' ? donutNoAtpLabelsEu : donutNoAtpLabelsEs,
             datasets: [{
-              data: [66.81, 8.19, 7.76, 5.17, 2.59, 2.16, 1.72, 5.60],
+              data: [66.8, 8.2, 7.8, 5.2, 2.6, 2.2, 1.7, 5.6],
               backgroundColor: [
                 '#D97706', '#F59E0B', '#FBBF24', '#FCD34D', 
                 '#FDE68A', '#EA580C', '#FB923C', '#94A3B8'
@@ -3674,7 +3735,7 @@
                 position: 'right',
                 labels: { boxWidth: 10, font: { size: 10, weight: 600 }, padding: 5 }
               },
-              tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.raw}%` } }
+              tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${pctTxt(ctx.raw)}` } }
             },
             cutout: '58%'
           }
@@ -3691,13 +3752,13 @@
             datasets: [
               {
                 label: t.hombresPrefix,
-                data: [33.33, 17.40, 25.07, 24.19],
+                data: [33.3, 17.4, 25.1, 24.2],
                 backgroundColor: '#334155',
                 borderRadius: 5
               },
               {
                 label: t.mujeresPrefix,
-                data: [32.11, 27.37, 26.32, 14.21],
+                data: [32.1, 27.4, 26.3, 14.2],
                 backgroundColor: '#059669',
                 borderRadius: 5
               }
@@ -3708,10 +3769,10 @@
             maintainAspectRatio: false,
             plugins: {
               legend: { position: 'top', labels: { font: { weight: 600, size: 11.5 } } },
-              tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.raw}%` } }
+              tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${pctTxt(ctx.raw)}` } }
             },
             scales: {
-              y: { beginAtZero: true, ticks: { callback: val => val + '%' }, grid: { color: '#E2E8F0' } },
+              y: { beginAtZero: true, ticks: { callback: pctAxis }, grid: { color: '#E2E8F0' } },
               x: { grid: { display: false }, ticks: { font: { weight: 600, size: 11 } } }
             }
           }
@@ -3728,13 +3789,13 @@
             datasets: [
               {
                 label: t.hombresPrefix,
-                data: [29.19, 41.61, 23.09, 6.10],
+                data: [29.2, 41.6, 23.1, 6.1],
                 backgroundColor: '#475569',
                 borderRadius: 5
               },
               {
                 label: t.mujeresPrefix,
-                data: [41.38, 36.64, 19.40, 2.59],
+                data: [41.4, 36.6, 19.4, 2.6],
                 backgroundColor: '#D97706',
                 borderRadius: 5
               }
@@ -3745,10 +3806,10 @@
             maintainAspectRatio: false,
             plugins: {
               legend: { position: 'top', labels: { font: { weight: 600, size: 11.5 } } },
-              tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.raw}%` } }
+              tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${pctTxt(ctx.raw)}` } }
             },
             scales: {
-              y: { beginAtZero: true, ticks: { callback: val => val + '%' }, grid: { color: '#E2E8F0' } },
+              y: { beginAtZero: true, ticks: { callback: pctAxis }, grid: { color: '#E2E8F0' } },
               x: { grid: { display: false }, ticks: { font: { weight: 600, size: 11 } } }
             }
           }
@@ -3766,13 +3827,13 @@
             datasets: [
               {
                 label: t.hombresPrefix,
-                data: [31.65, 25.66, 13.27, 15.04, 7.08, 7.08],
+                data: [31.6, 25.7, 13.3, 15.0, 7.1, 7.1],
                 backgroundColor: '#334155',
                 borderRadius: 5
               },
               {
                 label: t.mujeresPrefix,
-                data: [41.05, 16.32, 13.68, 11.58, 10.00, 6.84],
+                data: [41.1, 16.3, 13.7, 11.6, 10.0, 6.8],
                 backgroundColor: '#059669',
                 borderRadius: 5
               }
@@ -3783,10 +3844,10 @@
             maintainAspectRatio: false,
             plugins: {
               legend: { position: 'top', labels: { font: { weight: 600, size: 11.5 } } },
-              tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.raw}%` } }
+              tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${pctTxt(ctx.raw)}` } }
             },
             scales: {
-              y: { beginAtZero: true, ticks: { callback: val => val + '%' }, grid: { color: '#E2E8F0' } },
+              y: { beginAtZero: true, ticks: { callback: pctAxis }, grid: { color: '#E2E8F0' } },
               x: { grid: { display: false }, ticks: { font: { weight: 600, size: 11 } } }
             }
           }
@@ -3803,13 +3864,13 @@
             datasets: [
               {
                 label: t.hombresPrefix,
-                data: [20.93, 28.41, 14.54, 15.64, 12.11, 8.37],
+                data: [20.7, 28.1, 14.4, 15.5, 12.0, 8.3],
                 backgroundColor: '#475569',
                 borderRadius: 5
               },
               {
                 label: t.mujeresPrefix,
-                data: [25.43, 18.97, 17.24, 14.66, 13.36, 9.48],
+                data: [25.4, 19.0, 17.2, 14.7, 13.4, 9.5],
                 backgroundColor: '#D97706',
                 borderRadius: 5
               }
@@ -3820,10 +3881,10 @@
             maintainAspectRatio: false,
             plugins: {
               legend: { position: 'top', labels: { font: { weight: 600, size: 11.5 } } },
-              tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.raw}%` } }
+              tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${pctTxt(ctx.raw)}` } }
             },
             scales: {
-              y: { beginAtZero: true, ticks: { callback: val => val + '%' }, grid: { color: '#E2E8F0' } },
+              y: { beginAtZero: true, ticks: { callback: pctAxis }, grid: { color: '#E2E8F0' } },
               x: { grid: { display: false }, ticks: { font: { weight: 600, size: 11 } } }
             }
           }
